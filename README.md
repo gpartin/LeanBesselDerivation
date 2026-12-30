@@ -35,4 +35,3 @@ shape. `native_transverse_ring_window` is the principal theorem.
 See [STAGES.md](STAGES.md) and [RED_TEAM.md](RED_TEAM.md) for the proof boundary.
 Run `python -X utf8 verify.py` for the complete owner build and declaration
 axiom audit. Dependency revisions are pinned in `lakefile.toml`.
-

@@ -1,0 +1,15 @@
+name = "LeanBesselDerivation"
+defaultTargets = ["LeanBesselDerivation"]
+
+[[lean_lib]]
+name = "LeanBesselDerivation"
+
+[[require]]
+name = "C19Core"
+git = "https://github.com/gpartin/C19Core.git"
+rev = "c4cc12f3c6b4e99cc7c6a2ce7bc9d0134d7729b7"
+
+[[require]]
+name = "LeanAiryDerivation"
+git = "https://github.com/gpartin/LeanAiryDerivation.git"
+rev = "bf381bb7ee779f41684697808569a62f2b7c6e94"

@@ -1,0 +1,59 @@
+# Bessel-beam derivation plan
+
+## Finish line
+
+Start with the unchanged V3.7 C19 action and its free transverse tangent.
+Prepare one finite angular-spectrum beam, prove its exact centered-step
+evolution, and bound the change of its transverse profile over a stated finite
+propagation window. Relate the low-momentum profile to the order-zero Bessel
+angular average. An ideal infinite-energy, indefinitely nondiffracting beam is
+not the finite preparation claimed here.
+
+## Proof discovery and reuse
+
+The C19Workspace `before NEW` search on 2026-12-29 found no direct Bessel
+certificate in 60 local checkouts. The public refresh failed because DNS could
+not resolve github.com; the last public snapshot is a coverage gap, not an
+absence theorem. The closest compatible providers are:
+
+- C19Core `c4cc12f3c6b4e99cc7c6a2ce7bc9d0134d7729b7`: unchanged native
+  action and centered update.
+- LeanEhrenfestDerivation `049346ea26f5c6586df445a10e1ab30d898239d9`:
+  `Ehrenfest.packet_recurrence`, the free transverse packet's exact recurrence.
+- LeanAiryDerivation `bf381bb7ee779f41684697808569a62f2b7c6e94`:
+  `C19Airy.chart_packet` and `C19Airy.native_parabolic_root`. Its cubic-phase
+  Airy preparation is not a Bessel preparation.
+- LeanGouyDerivation `a6082140987fd584486a8356abcd3ffc55a44de7`:
+  Gaussian chart and carrier-relative readout. This is a comparison only; a
+  Gaussian spectrum is not an annular spectrum.
+- LeanMoshinskyDerivation `7377f0b6339c162465942cb3a3fd36e4ec5dd297`:
+  finite aperture error on a different shutter geometry. Do not transfer its
+  bound to the annular beam without proving an application.
+
+## Required gates
+
+1. Compile `#check` and an actual application of the pinned Airy/Ehrenfest
+   packet results in this consumer.
+2. Prove exact C19 evolution for the same angular-spectrum initial data at
+   every integer tick, without replacing the native dispersion.
+3. Derive the common low-momentum carrier phase for a narrow annulus and a
+   quantitative bound from the native root, aperture width and time window.
+4. Identify the angular average with the order-zero Bessel profile, including
+   an explicit normalization and a finite angular-sampling error if sampled.
+5. State the finite-distance central-profile result, limits and counterchecks.
+   Run owner verification and a declaration/axiom audit before publication.
+
+No gate may be reported as the whole derivation until its statement connects
+the same prepared field, native update, and measured profile.
+
+## Current status (2026-12-29)
+
+1. **Passed:** imported `#check` and compiled provider application.
+2. **Passed in the free transverse tangent:** `exact_native_shell_history`.
+3. **Passed conditionally:** `native_transverse_ring_window`, with separate
+   radial and axial widths and a sitewise finite-tick bound. The support
+   hypothesis still needs an explicit nonzero preparation.
+4. **Open:** standard Bessel `J₀` identification and finite real-space
+   aperture control.
+5. **Partial:** proof audit passes; physical and publication claim boundaries
+   are recorded in `RED_TEAM.md`.
