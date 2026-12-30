@@ -46,7 +46,7 @@ noncomputable def radialInnerGate (lower inner : ℝ) (x : Torus) : ℝ :=
   Real.smoothTransition ((radialSinSq x - lower ^ 2) /
     (inner ^ 2 - lower ^ 2))
 
-private theorem radialInnerGate_continuous (lower inner : ℝ) :
+theorem radialInnerGate_continuous (lower inner : ℝ) :
     Continuous (radialInnerGate lower inner) :=
   Real.smoothTransition.continuous.comp
     ((radialSinSq_continuous.sub continuous_const).div_const _)
@@ -158,7 +158,7 @@ theorem ringWitness_support :
     (by norm_num) (by norm_num) (by norm_num)
   convert h using 1 <;> norm_num [ringWitness]
 
-private theorem ringPoint_phase (a : Fin 3) :
+theorem ringPoint_phase (a : Fin 3) :
     axisCharacter a ringPoint =
       phase (if a = 0 then (1/16 : ℝ) else 0) := by
   unfold ringPoint
@@ -182,7 +182,7 @@ private theorem ringPoint_chart :
     (by norm_num) (by norm_num) ha]
   norm_num
 
-private theorem ringPoint_radial_gt :
+theorem ringPoint_radial_gt :
     (1/32 : ℝ)^2 < radialSinSq ringPoint := by
   have hsin := Real.sin_ge_sub_cube (show 0 ≤ (1/16 : ℝ) by norm_num)
   have hp : (1/32 : ℝ) < Real.sin (1/16) := by

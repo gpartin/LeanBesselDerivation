@@ -33,6 +33,11 @@ run_cmd do
 #check C19Bessel.ringWitness_central_aperture_window
 #check C19Bessel.forward_band_center_distance
 #check C19Bessel.forward_band_strict_travel
+#check C19Bessel.smoothRing_axis_smooth
+#check C19Bessel.forwardRing_nonzero
+#check C19Bessel.forwardRing_axial_support
+#check C19Bessel.forwardRing_velocity_lower
+#check C19Bessel.forwardRing_central_aperture_window
 #print axioms C19Bessel.native_annular_profile_window
 #print axioms C19Bessel.native_transverse_ring_window
 #print axioms C19Bessel.central_aperture_transverse_ring_window
@@ -40,4 +45,9 @@ run_cmd do
 #print axioms C19Bessel.ringWitness_central_aperture_window
 #print axioms C19Bessel.forward_band_center_distance
 #print axioms C19Bessel.forward_band_strict_travel
+#print axioms C19Bessel.smoothRing_axis_smooth
+#print axioms C19Bessel.forwardRing_nonzero
+#print axioms C19Bessel.forwardRing_axial_support
+#print axioms C19Bessel.forwardRing_velocity_lower
+#print axioms C19Bessel.forwardRing_central_aperture_window
 

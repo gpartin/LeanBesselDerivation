@@ -33,8 +33,11 @@ site and every tick in the declared window.
    momentum, but a phase carrier is not an envelope speed or distance
    measurement. The continuous witness has an axial band centered at zero.
    `forward_band_center_distance` gives the exact distance consequence of
-   a one-sided axial velocity band, but no proof places this same continuous
-   witness in such a band. These remain finite-time central-profile results.
+   a one-sided axial velocity band. A second nonzero continuous witness
+   now has a positive axial group-velocity lower bound, but its axial
+   selector has no compiled `AxisSmooth` certificate. The center-distance
+   theorem cannot yet be applied to it. These remain finite-time
+   central-profile results.
 
 ## Verdict
 

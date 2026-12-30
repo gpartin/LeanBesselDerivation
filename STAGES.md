@@ -57,7 +57,7 @@ the same prepared field, native update, and measured profile.
 2. **Passed in the free transverse tangent:** `exact_native_shell_history`.
 3. **Passed conditionally:** `native_transverse_ring_window`, with separate
    radial and axial widths and a sitewise finite-tick bound. The support
-   hypothesis still needs an explicit nonzero preparation.
+   hypothesis is discharged by the later nonzero continuous witnesses.
 4. **Passed conditionally for a finite spatial aperture:**
    `finite_aperture_domain` and `central_aperture_transverse_ring_window`
    transfer the bound to both initial layers cut to a finite box. Standard
@@ -82,3 +82,11 @@ the same prepared field, native update, and measured profile.
    with a verified one-sided velocity band. The current `ringWitness` has no
    proved one-sided axial band. These theorems do not establish that this
    particular annular preparation travels.
+9. **Passed as separate preparation, with one bridge open:** `forwardRing_nonzero`,
+   `forwardRing_ring_support`, `forwardRing_axial_support`,
+   `forwardRing_velocity_lower`, and `forwardRing_central_aperture_window`
+   certify a nonzero continuous annulus with positive axial native group
+   velocity and a finite native aperture window. `smoothRing_axis_smooth`
+   covers the unselected ring. The axial selector's `AxisSmooth` certificate
+   has not compiled, so no theorem yet concludes a nonzero center distance
+   for this particular forward ring.

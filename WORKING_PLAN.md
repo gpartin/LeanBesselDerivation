@@ -39,9 +39,16 @@ same field. The V3.7 C19 action and centered update remain unchanged.
 4. **Conditional theorem passed:** the existing Ehrenfest intensity-center
    readout gives a lower longitudinal distance bound for a nonzero smooth
    spectrum whose native axial velocity has a positive lower bound on its
-   spectral support. **Open for this witness:** prepare an annulus with a
-   one-sided axial band, prove its smoothness and nonzero mass, and apply the
-   bound to the same field. An axial Fourier phase by itself is not travel.
+   spectral support. **Open for this witness:** prove the axial selector's
+   `AxisSmooth` derivative certificate and apply the bound to the same field.
+   An axial Fourier phase by itself is not travel.
+
+   A second `forwardRing` now has a nonzero point, positive spectral weight,
+   transverse ring support, positive axial spectral sign, a proved group-
+   velocity lower bound, and the finite-aperture native window. The
+   uncompiled derivative scratch attempts are preserved outside the owner
+   repository under `C19/Workspace/local/research/bessel/` and make no
+   theorem claim.
 
 The present result remains a free transverse tangent in external lattice
 coordinates. It is not a nonlinear Maxwell beam or material detector result.

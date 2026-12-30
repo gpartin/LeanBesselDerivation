@@ -32,6 +32,12 @@ The annulus is broad and does not by itself imply a `J₀` profile.
 the exact native Ehrenfest law. A concrete application to the continuous
 annular witness still requires a one-sided axial spectral band.
 
+`ForwardRing.lean` constructs a second nonzero continuous ring with a smooth
+axial selector. Lean proves its axial spectral sign, a positive native axial
+group-velocity lower bound, and the same finite-aperture profile window.
+The selector's `AxisSmooth` certificate is still open, so the center-distance
+theorem is not yet applied to this field.
+
 For a window ending at tick `N`, the field-amplitude error is at most
 
 `N [3 dt r velocityBudget(dt,r) + dt (6/19) (radialWidth + axialWidth^2)] spectralMass(F)`.
@@ -48,8 +54,10 @@ shape. `central_aperture_transverse_ring_window` is the combined theorem.
   currently in the proof.
 - Derive a nonzero longitudinal transport and finite-distance readout. The
   four-direction control has an axial phase carrier, while the explicit
-  continuous witness has an axial band centered at zero. Neither establishes
-  a moving energy envelope.
+  original continuous witness has an axial band centered at zero. The
+  forward-selected witness has positive group velocity, but its smoothness
+  bridge to the center theorem has not compiled. Neither yet establishes
+  a certified moving intensity center for that same field.
 - Connect this free transverse tangent beam to a fully live nonlinear Ψ–χ
   radiation state or an operational optical detector. The present theorem is
   a matter-wave tangent result in external lattice coordinates.
