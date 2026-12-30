@@ -29,6 +29,11 @@ absence theorem. The closest compatible providers are:
 - LeanMoshinskyDerivation `7377f0b6339c162465942cb3a3fd36e4ec5dd297`:
   finite aperture error on a different shutter geometry. Do not transfer its
   bound to the annular beam without proving an application.
+- LeanStressEnergyDerivation `fafdcd9bffcc3a0e0457168619d78bc5fb8c193c`:
+  `StressEnergy.c19_pair_finite_domain` supplies the finite-site full-action
+  cone pattern. Its `Fintype Site` assumption does not apply directly to the
+  infinite-lattice free transverse packet here. `FiniteAperture.lean` proves
+  the corresponding scalar tangent cone without importing incompatible data.
 
 ## Required gates
 
@@ -53,7 +58,9 @@ the same prepared field, native update, and measured profile.
 3. **Passed conditionally:** `native_transverse_ring_window`, with separate
    radial and axial widths and a sitewise finite-tick bound. The support
    hypothesis still needs an explicit nonzero preparation.
-4. **Open:** standard Bessel `J₀` identification and finite real-space
-   aperture control.
+4. **Passed conditionally for a finite spatial aperture:**
+   `finite_aperture_domain` and `central_aperture_transverse_ring_window`
+   transfer the bound to both initial layers cut to a finite box. Standard
+   Bessel `J₀` identification and nonzero longitudinal propagation remain open.
 5. **Partial:** proof audit passes; physical and publication claim boundaries
    are recorded in `RED_TEAM.md`.

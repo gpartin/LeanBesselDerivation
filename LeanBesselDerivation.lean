@@ -1,1 +1,1 @@
-import LeanBesselDerivation.NativeWindow
+import LeanBesselDerivation.FiniteAperture

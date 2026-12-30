@@ -14,9 +14,9 @@ site and every tick in the declared window.
 1. `HasTransverseRingSupport` is a hypothesis. A nonzero, explicitly prepared
    `F` has not been certified, so the theorem does not yet demonstrate an
    actual Bessel-like packet. The zero spectrum satisfies the hypothesis.
-2. Spectral ring confinement is not a finite real-space aperture. A spatial
-   truncation generally widens the momentum distribution; its contribution
-   to the error has not been bounded.
+2. The spatially cut preparation is proved to match the uncut packet only
+   inside the shrinking C19 domain of dependence. Outside that finite cone,
+   truncation widens the spectrum and no profile bound is claimed.
 3. The reference profile is `Ehrenfest.synthesis F`, not a proved `J₀`
    radial profile. Mathlib's current Bessel file lists Bessel integral
    identities as future work, so the order-zero angular identity requires a
@@ -25,11 +25,15 @@ site and every tick in the declared window.
    It does not certify a nonlinear coupled Ψ–χ beam, Maxwell polarization,
    optical propagation, a detector, or an electron.
 5. The bound grows linearly with tick count. It establishes a finite window
-   only when the right-hand side is small under a chosen preparation.
+   only when the right-hand side is small under a chosen preparation. The
+   central theorem requires the aperture radius to cover all `N` C19 steps.
+6. The reference carrier has no nonzero longitudinal momentum or proved
+   distance-traveled readout. This is a finite-time central profile result,
+   not yet a finite propagation-distance theorem.
 
 ## Verdict
 
-The native finite-window **conditional ring theorem** is a substantive Lean
-result. The Bessel-profile and finite-aperture gates remain open; do not label
-this repository a completed physical Bessel-beam derivation or submit it to
-LeanPool as one.
+The native finite-window **conditional ring and aperture theorem** is a
+substantive Lean result. The explicit nonzero ring, standard Bessel profile,
+and longitudinal propagation gates remain open; do not label this repository
+a completed physical Bessel-beam derivation or submit it to LeanPool as one.

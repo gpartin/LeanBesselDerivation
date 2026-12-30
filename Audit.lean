@@ -20,6 +20,9 @@ run_cmd do
 #check C19Bessel.native_annular_profile_window
 #check C19Bessel.native_annular_packet_runs_freely
 #check C19Bessel.native_transverse_ring_window
+#check C19Bessel.finite_aperture_domain
+#check C19Bessel.central_aperture_transverse_ring_window
 #print axioms C19Bessel.native_annular_profile_window
 #print axioms C19Bessel.native_transverse_ring_window
+#print axioms C19Bessel.central_aperture_transverse_ring_window
 
