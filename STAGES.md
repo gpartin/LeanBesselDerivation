@@ -62,5 +62,10 @@ the same prepared field, native update, and measured profile.
    `finite_aperture_domain` and `central_aperture_transverse_ring_window`
    transfer the bound to both initial layers cut to a finite box. Standard
    Bessel `J₀` identification and nonzero longitudinal propagation remain open.
-5. **Partial:** proof audit passes; physical and publication claim boundaries
+5. **Passed for a separate finite-mode control:** `four_turn_transverse_radius`,
+   `four_turn_axial_carrier`, `four_beam_nonzero`, `four_beam_native_step`, and
+   `four_beam_aperture_cone` establish a nonzero four-direction ring with exact
+   C19 evolution and finite-aperture causal agreement. A finite set of modes
+   is not a continuous annular spectrum and does not prove a `J₀` profile.
+6. **Partial:** proof audit passes; physical and publication claim boundaries
    are recorded in `RED_TEAM.md`.

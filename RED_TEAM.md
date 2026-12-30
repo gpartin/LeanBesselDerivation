@@ -12,8 +12,10 @@ site and every tick in the declared window.
 ## Remaining material limitations
 
 1. `HasTransverseRingSupport` is a hypothesis. A nonzero, explicitly prepared
-   `F` has not been certified, so the theorem does not yet demonstrate an
-   actual Bessel-like packet. The zero spectrum satisfies the hypothesis.
+   continuous `F` has not been certified, so that theorem does not yet
+   demonstrate an actual Bessel-like packet. The zero spectrum satisfies the
+   hypothesis. The new nonzero four-direction field is a distinct finite-mode
+   preparation, not an `F` that discharges this hypothesis.
 2. The spatially cut preparation is proved to match the uncut packet only
    inside the shrinking C19 domain of dependence. Outside that finite cone,
    truncation widens the spectrum and no profile bound is claimed.
@@ -28,12 +30,14 @@ site and every tick in the declared window.
    only when the right-hand side is small under a chosen preparation. The
    central theorem requires the aperture radius to cover all `N` C19 steps.
 6. The reference carrier has no nonzero longitudinal momentum or proved
-   distance-traveled readout. This is a finite-time central profile result,
-   not yet a finite propagation-distance theorem.
+   distance-traveled readout. The finite-mode control adds a common axial
+   momentum, but a phase carrier is not an envelope speed or distance
+   measurement. These remain finite-time central-profile results.
 
 ## Verdict
 
-The native finite-window **conditional ring and aperture theorem** is a
-substantive Lean result. The explicit nonzero ring, standard Bessel profile,
-and longitudinal propagation gates remain open; do not label this repository
+The native finite-window **conditional ring and aperture theorem** and an
+**explicit nonzero finite-mode control** are substantive Lean results. A
+nonzero continuous annular preparation, standard Bessel profile, and
+longitudinal propagation gates remain open; do not label this repository
 a completed physical Bessel-beam derivation or submit it to LeanPool as one.

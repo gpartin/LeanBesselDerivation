@@ -14,6 +14,14 @@ exact agreement with the uncut packet inside the shrinking C19 cone. The
 combined bound applies to the finite-aperture field at the central lattice
 site for every tick up to the declared window.
 
+`SampledModes.lean` additionally constructs a nonzero four-direction transverse
+ring with a common axial Fourier carrier. Lean verifies its exact native
+centered update and proves that cutting both initial layers to a finite box
+leaves its central field unchanged until the C19 causal cone reaches the edge.
+This sampled beam is a separate construction: four point modes are not a
+continuous annular `Spectrum`, and its transverse profile is not certified as
+the standard Bessel function.
+
 For a window ending at tick `N`, the field-amplitude error is at most
 
 `N [3 dt r velocityBudget(dt,r) + dt (6/19) (radialWidth + axialWidth^2)] spectralMass(F)`.
@@ -26,11 +34,14 @@ shape. `central_aperture_transverse_ring_window` is the combined theorem.
 ## Open gates
 
 - Construct a specific nonzero continuous finite-energy spectrum satisfying
-  the ring support condition. A finite real-space box is already applied to
-  either initial layer, but the theorem is conditional on that spectrum.
+  the ring support condition. The new nonzero four-direction field supplies a
+  finite-mode control, not this continuous-spectrum witness.
 - Prove its initial transverse profile is the standard order-zero Bessel
   function or bound its difference from that profile. No such identity is
   currently in the proof.
+- Derive a nonzero longitudinal transport and finite-distance readout. The
+  four-direction control has an axial phase carrier; that alone does not
+  establish a moving energy envelope.
 - Connect this free transverse tangent beam to a fully live nonlinear Ψ–χ
   radiation state or an operational optical detector. The present theorem is
   a matter-wave tangent result in external lattice coordinates.

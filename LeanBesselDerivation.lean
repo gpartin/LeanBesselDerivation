@@ -1,1 +1,1 @@
-import LeanBesselDerivation.FiniteAperture
+import LeanBesselDerivation.SampledModes

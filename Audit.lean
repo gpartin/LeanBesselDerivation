@@ -22,7 +22,12 @@ run_cmd do
 #check C19Bessel.native_transverse_ring_window
 #check C19Bessel.finite_aperture_domain
 #check C19Bessel.central_aperture_transverse_ring_window
+#check C19Bessel.four_turn_transverse_radius
+#check C19Bessel.four_beam_nonzero
+#check C19Bessel.four_beam_native_step
+#check C19Bessel.four_beam_aperture_cone
 #print axioms C19Bessel.native_annular_profile_window
 #print axioms C19Bessel.native_transverse_ring_window
 #print axioms C19Bessel.central_aperture_transverse_ring_window
+#print axioms C19Bessel.four_beam_aperture_cone
 
