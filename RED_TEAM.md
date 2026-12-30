@@ -11,11 +11,10 @@ site and every tick in the declared window.
 
 ## Remaining material limitations
 
-1. `HasTransverseRingSupport` is a hypothesis. A nonzero, explicitly prepared
-   continuous `F` has not been certified, so that theorem does not yet
-   demonstrate an actual Bessel-like packet. The zero spectrum satisfies the
-   hypothesis. The new nonzero four-direction field is a distinct finite-mode
-   preparation, not an `F` that discharges this hypothesis.
+1. The generic `HasTransverseRingSupport` theorem is conditional, but the new
+   `ringWitness` discharges it for a nonzero continuous field with positive
+   spectral mass. Its explicit annulus is broad. This establishes a finite
+   free-packet window, not a narrow Bessel `J₀` approximation.
 2. The spatially cut preparation is proved to match the uncut packet only
    inside the shrinking C19 domain of dependence. Outside that finite cone,
    truncation widens the spectrum and no profile bound is claimed.
@@ -32,12 +31,14 @@ site and every tick in the declared window.
 6. The reference carrier has no nonzero longitudinal momentum or proved
    distance-traveled readout. The finite-mode control adds a common axial
    momentum, but a phase carrier is not an envelope speed or distance
-   measurement. These remain finite-time central-profile results.
+   measurement. The continuous witness has an axial band centered at zero.
+   `forward_band_center_distance` gives the exact distance consequence of
+   a one-sided axial velocity band, but no proof places this same continuous
+   witness in such a band. These remain finite-time central-profile results.
 
 ## Verdict
 
-The native finite-window **conditional ring and aperture theorem** and an
-**explicit nonzero finite-mode control** are substantive Lean results. A
-nonzero continuous annular preparation, standard Bessel profile, and
-longitudinal propagation gates remain open; do not label this repository
+The native finite-window theorem, **explicit nonzero continuous annular
+preparation**, and finite-mode control are substantive Lean results. Standard
+Bessel profile and longitudinal propagation gates remain open; do not label this repository
 a completed physical Bessel-beam derivation or submit it to LeanPool as one.

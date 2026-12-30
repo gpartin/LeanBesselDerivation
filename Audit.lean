@@ -26,8 +26,18 @@ run_cmd do
 #check C19Bessel.four_beam_nonzero
 #check C19Bessel.four_beam_native_step
 #check C19Bessel.four_beam_aperture_cone
+#check C19Bessel.ringWitness_nonzero
+#check C19Bessel.ringWitness_support
+#check C19Bessel.ringWitness_spectral_mass_positive
+#check C19Bessel.ringWitness_native_window
+#check C19Bessel.ringWitness_central_aperture_window
+#check C19Bessel.forward_band_center_distance
+#check C19Bessel.forward_band_strict_travel
 #print axioms C19Bessel.native_annular_profile_window
 #print axioms C19Bessel.native_transverse_ring_window
 #print axioms C19Bessel.central_aperture_transverse_ring_window
 #print axioms C19Bessel.four_beam_aperture_cone
+#print axioms C19Bessel.ringWitness_central_aperture_window
+#print axioms C19Bessel.forward_band_center_distance
+#print axioms C19Bessel.forward_band_strict_travel
 

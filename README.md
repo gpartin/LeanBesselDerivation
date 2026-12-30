@@ -22,6 +22,16 @@ This sampled beam is a separate construction: four point modes are not a
 continuous annular `Spectrum`, and its transverse profile is not certified as
 the standard Bessel function.
 
+`SmoothRing.lean` constructs a separate nonzero **continuous** spectrum with a
+positive inner transverse radius. Lean proves its support, positive spectral
+mass, exact native update, finite-tick profile bound, and central finite-aperture
+bound. This closes the earlier zero-spectrum loophole for a concrete field.
+The annulus is broad and does not by itself imply a `J₀` profile.
+
+`Longitudinal.lean` proves a conditional axial center-distance bound from
+the exact native Ehrenfest law. A concrete application to the continuous
+annular witness still requires a one-sided axial spectral band.
+
 For a window ending at tick `N`, the field-amplitude error is at most
 
 `N [3 dt r velocityBudget(dt,r) + dt (6/19) (radialWidth + axialWidth^2)] spectralMass(F)`.
@@ -33,15 +43,13 @@ shape. `central_aperture_transverse_ring_window` is the combined theorem.
 
 ## Open gates
 
-- Construct a specific nonzero continuous finite-energy spectrum satisfying
-  the ring support condition. The new nonzero four-direction field supplies a
-  finite-mode control, not this continuous-spectrum witness.
 - Prove its initial transverse profile is the standard order-zero Bessel
   function or bound its difference from that profile. No such identity is
   currently in the proof.
 - Derive a nonzero longitudinal transport and finite-distance readout. The
-  four-direction control has an axial phase carrier; that alone does not
-  establish a moving energy envelope.
+  four-direction control has an axial phase carrier, while the explicit
+  continuous witness has an axial band centered at zero. Neither establishes
+  a moving energy envelope.
 - Connect this free transverse tangent beam to a fully live nonlinear Ψ–χ
   radiation state or an operational optical detector. The present theorem is
   a matter-wave tangent result in external lattice coordinates.

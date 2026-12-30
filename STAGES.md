@@ -67,5 +67,18 @@ the same prepared field, native update, and measured profile.
    `four_beam_aperture_cone` establish a nonzero four-direction ring with exact
    C19 evolution and finite-aperture causal agreement. A finite set of modes
    is not a continuous annular spectrum and does not prove a `J₀` profile.
-6. **Partial:** proof audit passes; physical and publication claim boundaries
+6. **Passed for a nonzero continuous annulus:** `ringWitness_nonzero`,
+   `ringWitness_support`, and `ringWitness_spectral_mass_positive` certify one
+   smooth torus spectrum on an explicit positive-inner-radius annulus.
+   `ringWitness_native_window` and `ringWitness_central_aperture_window`
+   transfer the native tick and finite spatial-aperture bounds to this exact
+   nonzero field. Its broad annulus is not a narrow J0 approximation, and its
+   axial band is centered at zero.
+7. **Partial:** proof audit passes; physical and publication claim boundaries
    are recorded in `RED_TEAM.md`.
+8. **Passed conditionally:** `forward_band_center_distance` and
+   `forward_band_strict_travel` derive an exact positive axial center-distance
+   bound from the native Ehrenfest identity for any nonzero smooth spectrum
+   with a verified one-sided velocity band. The current `ringWitness` has no
+   proved one-sided axial band. These theorems do not establish that this
+   particular annular preparation travels.
