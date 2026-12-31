@@ -16,6 +16,7 @@ jobs:
           use-mathlib-cache: true
       - run: python3 verify.py
         env:
-          LEAN_NUM_THREADS: "2"
+          LEAN_NUM_THREADS: "1"
+          LEAN_STACK_SIZE_KB: "2097152"
       - name: Preserve exact tracked dependencies
         run: git diff --exit-code -- lean-toolchain lakefile.toml lake-manifest.json

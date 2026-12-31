@@ -255,7 +255,11 @@ owner CI and the LeanPool precheck remain release gates.
 Hosted CI on the first profile commit lost contact with its runner during
 `verify.py` after a flood of repeated legacy-import warnings. No Lean theorem
 error appeared in the hosted job summary. The verification command now limits
-Lake output to errors and the workflow sets `LEAN_NUM_THREADS=2` to bound
+Lake output to errors and the workflow bounds the Lean worker count to limit
 parallel build memory. This changes verification resource use only; it does
 not change the proof, action, or dependency pins. The new hosted run must pass
-before the owner PR is merged.
+before the owner PR is merged. A bounded per-module build identified a
+deterministic hosted stack overflow while compiling `AngularDirection`,
+although the same module compiled in the guarded local toolchain and LeanPool
+port. The hosted workflow now runs one Lean worker with a 2 GiB thread stack;
+this is a verification-resource adjustment whose result must be checked.
