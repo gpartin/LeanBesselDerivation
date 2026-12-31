@@ -209,3 +209,15 @@ sine coordinates, retain both Jacobians, and apply the existing radial polar,
 full-angle `J₀`, radial-width, and chart-error lemmas to obtain one quantitative
 profile bound for the same prepared packet. The final `J₀` estimate is still
 open; the exact radial integral identity is the current highest bridge.
+
+`RadialAnnulus.lean` identifies the declared taper as a function only of
+the sine-plane radius squared. Its nonzero support lies strictly between
+radii `1/32` and `9/256`, so every occupied radius is at most `1/512` from
+the midpoint `17/512`. Applying the full-angle Bessel Lipschitz theorem gives
+a pointwise `2π |R| / 512` finite-width error at transverse distance `R`.
+This is the width component of the final profile budget. The remaining
+integral bridge must carry the prepared torus integral through scaled angle
+and sine coordinates, then integrate the chart and width errors against the
+nonnegative taper. The latest `c19.py before` attempt again stopped at the
+missing registered Higgs self-coupling checkout; relevant local declarations
+were checked manually and compiled against the exact owner pins.
