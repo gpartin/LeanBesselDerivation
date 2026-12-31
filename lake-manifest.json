@@ -11,8 +11,8 @@
       "type": "git",
       "url": "https://github.com/gpartin/LeanAiryDerivation.git",
       "subDir": null,
-      "rev": "6c0e36dd879f75d79a16226491694dbd4abd3d4c",
-      "inputRev": "6c0e36dd879f75d79a16226491694dbd4abd3d4c"
+      "rev": "4edef5aa3b5ffb196af5de85ec268ece763d0d56",
+      "inputRev": "4edef5aa3b5ffb196af5de85ec268ece763d0d56"
     },
     {
       "name": "LeanEhrenfestDerivation",
@@ -23,8 +23,8 @@
       "type": "git",
       "url": "https://github.com/gpartin/LeanEhrenfestDerivation.git",
       "subDir": null,
-      "rev": "f4791b6d95a40c059cd9c5bb04fa407411b8b44f",
-      "inputRev": "f4791b6d95a40c059cd9c5bb04fa407411b8b44f"
+      "rev": "2eb46302bfcd9a310312a8da2253eae2bb25d1e1",
+      "inputRev": "2eb46302bfcd9a310312a8da2253eae2bb25d1e1"
     },
     {
       "type": "git",

@@ -12,4 +12,4 @@ rev = "0604380407f4bf6806e378802ae226bcc0826383"
 [[require]]
 name = "LeanAiryDerivation"
 git = "https://github.com/gpartin/LeanAiryDerivation.git"
-rev = "6c0e36dd879f75d79a16226491694dbd4abd3d4c"
+rev = "4edef5aa3b5ffb196af5de85ec268ece763d0d56"
