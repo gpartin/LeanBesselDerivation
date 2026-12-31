@@ -4,7 +4,8 @@ SPDX-License-Identifier: Apache-2.0
 Author: Eugene Joseph M. Ragasa
 Source proof author: naok1
 Formal proof completed: 2026-10-31
-Adapted into LeanBesselDerivation from eragasa/projectkoios-formal, commit verified 2026-12-31.
+Adapted into LeanBesselDerivation from eragasa/projectkoios-formal
+commit 207ec22c82b8d550a66fc272617f1487dc418bf3.
 
 The proof architecture in this file is adapted from the Apache-2.0-licensed theorem
 `QuantumTheory.Transport.polarFourierZerothAngularKernel_eq_besselJ` in

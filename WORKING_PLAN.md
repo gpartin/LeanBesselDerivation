@@ -24,7 +24,8 @@ same field. The V3.7 C19 action and centered update remain unchanged.
 - Mathlib's `Complex.besselJ` defines the standard function through a
   regularized hypergeometric series. Its Bessel integral identity is marked
   TODO. `J0Angular.lean` now supplies the exact full-angle identity, adapted
-  with Apache-2.0 attribution from `eragasa/projectkoios-formal` and its
+  with Apache-2.0 attribution from `eragasa/projectkoios-formal` commit
+  `207ec22c82b8d550a66fc272617f1487dc418bf3` and its
   cited `naoki-cpp/LeanCondensedMatter` proof. The identity was compiled
   against the pinned Lean 4.37.0 environment; it has not yet been applied
   to the prepared C19 spectrum.
