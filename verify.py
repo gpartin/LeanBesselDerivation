@@ -12,7 +12,9 @@ def main() -> None:
         ".".join(source.relative_to(root).with_suffix("").parts)
         for source in (root / package).rglob("*.lean")
     }
-    lake = ["lake", *sys.argv[1:]]
+    # Limit the build log to actionable errors. Repeated legacy-import warnings
+    # can otherwise overwhelm hosted CI while Lake builds the dependency graph.
+    lake = ["lake", "--quiet", "--log-level=error", "--fail-fast", *sys.argv[1:]]
     subprocess.run([*lake, "build", *sorted(modules)], cwd=root, check=True)
     result = subprocess.run(
         [*lake, "env", "lean", "Audit.lean"],

@@ -251,3 +251,11 @@ strictly positive. A full Windows Lake build aborted with a scheduler stack
 overflow before reporting a theorem error. Direct root compilation and the
 all-declaration standard-axiom audit passed across all 33 modules. Hosted
 owner CI and the LeanPool precheck remain release gates.
+
+Hosted CI on the first profile commit lost contact with its runner during
+`verify.py` after a flood of repeated legacy-import warnings. No Lean theorem
+error appeared in the hosted job summary. The verification command now limits
+Lake output to errors and the workflow sets `LEAN_NUM_THREADS=2` to bound
+parallel build memory. This changes verification resource use only; it does
+not change the proof, action, or dependency pins. The new hosted run must pass
+before the owner PR is merged.
