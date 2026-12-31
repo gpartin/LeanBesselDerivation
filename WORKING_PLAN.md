@@ -221,3 +221,32 @@ and sine coordinates, then integrate the chart and width errors against the
 nonnegative taper. The latest `c19.py before` attempt again stopped at the
 missing registered Higgs self-coupling checkout; relevant local declarations
 were checked manually and compiled against the exact owner pins.
+
+For the remaining integral bridge, the nearest checked owner declarations
+are `prepared_ring_initial_radial_square` and
+`prepared_radial_taper_angle_support` at owner `fe7b9ef` (with exact
+C19Core/Airy/Ehrenfest pins above), plus `sine_chart_double_integral` and
+`sine_chart_taper_integral_error` in the same owner. Mathlib at pinned
+`b19a33db3379b26e9dd8e640ee93c4f0548fca0a` supplies
+`MeasureTheory.integral_prod`, compact-set integrability and interval
+scaling. The new implication first rewrites the actual planar set integral
+as nested interval integrals, then scales turn coordinates to angles and
+uses the existing exact sine substitution. The action, field type, lattice
+units, prepared initial layer and torus normalization are unchanged. A new
+`c19.py before` attempt for this exact goal stopped at the same missing
+registered Higgs checkout, so public proof-search coverage is incomplete.
+
+`TransverseFubini.lean` now uses compact support and Mathlib Fubini to turn
+the actual transverse integral into nested interval integrals.
+`AngleScaling.lean` proves the two exact `2π` rescalings, an angular support
+theorem, a wide two-coordinate sine substitution with both Jacobians, and
+`prepared_ring_initial_sine_chart`: the same native prepared packet is an
+axial factor times that sine-plane integral. `SineWeightFacts.lean` through
+`PreparedJ0Profile.lean` now complete the nonnegative-weight, chart-error,
+polar, all-direction angular and finite-width steps. The final theorem
+`prepared_native_ring_J0_profile` passed the guarded direct Lean check
+against the exact 4.37.0 owner pins. No ideal ring replaces the prepared
+spectrum. A full Windows Lake build aborted with a scheduler stack overflow
+before reporting a theorem error; direct root compilation and the declaration
+audit are being run separately. The full owner build and LeanPool precheck
+remain release gates.

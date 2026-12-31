@@ -46,26 +46,36 @@ explicit shell support, uncut axial center travel, and the central finite
 aperture window. `J0Local.lean` proves the standard `J₀` origin derivatives;
 `J0Angular.lean` proves its exact full-angle integral identity. The latter
 proof is adapted from published Apache-2.0 work credited in its header and
-`THIRD_PARTY_NOTICES.md`. These results do not yet identify the C19 ring's
-Fourier profile with `J₀`.
+`THIRD_PARTY_NOTICES.md`. `prepared_native_ring_J0_profile` now connects the
+initial prepared C19 ring to `J₀` with explicit chart and width errors.
 
 `AngularMismatch.lean` bounds the radial sine-to-Fourier-chart discrepancy
 on this exact spectrum by `(2/3) * (1/25)^4` in squared momentum. The angular
-measure comparison is still open for the **prepared spectrum**.
+measure comparison for the **prepared spectrum** is proved below.
 `SineChartIntegral.lean` proves the exact sine-chart Jacobian and a generic
 integrated error bound; `BesselRadialBound.lean` proves the full-angle `J₀`
-radial-width bound. The proof still needs to factor the actual axial gate,
-reduce its torus Fourier integral to the radial taper, and apply those bounds.
+radial-width bound. The prepared-packet proof factors the actual axial gate,
+reduces its torus Fourier integral to the radial taper, and applies those bounds.
 `PreparedRingChart.lean` now proves the exact prepared chart integral, its
 spectral factors and finite support box, and the transverse-gate plateau
-on occupied points. The axial integral and polar reduction remain open.
+on occupied points. The axial integral and polar reduction are proved below.
 `IdealPolar.lean` and `ChartFactorization.lean` prove the general polar and
 product-integral conversions. `PreparedIntegralFactor.lean` applies the product
 conversion to the actual prepared ring, yielding an exact axial/transverse
-integral factorization. Its transverse chart integral still needs a
-supported sine/polar conversion and quantitative `J₀` comparison.
+integral factorization. Its transverse chart integral now has a supported
+sine/polar conversion and quantitative `J₀` comparison.
 `TransversePlane.lean` now expresses that transverse integral on the
 ordinary centered Brillouin square with its original smooth factors.
+`TransverseFubini.lean` through `PreparedJ0Profile.lean` carry the literal
+prepared packet through its supported angle and sine charts, prove the
+all-direction angular `J₀` rule, and combine the chart and `1/512` radial
+halfwidth errors. The final theorem is for the initial, uncut prepared
+packet; it does not certify a later-time shape-invariant or Maxwell beam.
+In compact notation, it bounds
+`‖(2π)^2 Ψ_initial − A M_radial (2π J₀((17/512) R))‖` by
+`‖A‖ (E_chart M_chart + (2π R/512) M_radial)`, where `R` is the
+transverse site distance and both masses integrate the declared smooth
+taper. The estimate applies at every site, with error increasing in `R`.
 
 For a window ending at tick `N`, the field-amplitude error is at most
 
@@ -78,10 +88,8 @@ shape. `central_aperture_transverse_ring_window` is the combined theorem.
 
 ## Open gates
 
-- Bound the difference between this ring's actual Fourier profile and the
-  standard order-zero Bessel function. The exact angular identity is proved,
-  but the prepared torus spectrum's angular measure and radial/axial error
-  have not been connected to it.
+- Extend the initial uncut prepared-ring `J₀` bound to later native ticks
+  with an explicit time-dependent profile error.
 - Extend the forward ring's proved uncut intensity-center motion to the
   spatially cut preparation, with a stated aperture-dependent error bound.
 - Connect this free transverse tangent beam to a fully live nonlinear Ψ–χ

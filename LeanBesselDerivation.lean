@@ -13,3 +13,12 @@ import LeanBesselDerivation.TransversePlane
 import LeanBesselDerivation.TransverseSupport
 import LeanBesselDerivation.TransverseRadial
 import LeanBesselDerivation.RadialAnnulus
+import LeanBesselDerivation.TransverseFubini
+import LeanBesselDerivation.AngleScaling
+import LeanBesselDerivation.SineWeightFacts
+import LeanBesselDerivation.SineProduct
+import LeanBesselDerivation.IdealSinePolar
+import LeanBesselDerivation.AngularDirection
+import LeanBesselDerivation.PolarProfile
+import LeanBesselDerivation.RadialProfile
+import LeanBesselDerivation.PreparedJ0Profile

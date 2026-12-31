@@ -18,30 +18,15 @@ site and every tick in the declared window.
 2. The spatially cut preparation is proved to match the uncut packet only
    inside the shrinking C19 domain of dependence. Outside that finite cone,
    truncation widens the spectrum and no profile bound is claimed.
-3. The reference profile is `Ehrenfest.synthesis F`, not a proved `J₀`
-   radial profile. `J0Angular.lean` now proves the exact full-angle integral
-   identity for Mathlib's `Complex.besselJ 0`, with source attribution.
-   `NarrowRing.lean` proves a nonzero tighter spectrum, chart plateau,
-   native center travel, and a finite-aperture central-field window. No
-   theorem yet rewrites this spectrum's torus integral as a uniform angular
-   integral with a controlled radial and axial error. Its radial support is
-   only a necessary condition. `AngularMismatch.lean` narrows the coordinate
-   radius discrepancy to an explicit fourth-order bound, but does not
-   control the angular integration measure. `SineChartIntegral.lean` now
-   supplies an exact chart substitution and generic weighted integral bound,
-   and `BesselRadialBound.lean` supplies the `J₀` radial Lipschitz bound.
-   `PreparedRingChart.lean` now identifies the spectrum's exact chart
-   integral, finite support box, factorization and transverse aperture
-   plateau. It has not yet separated the axial integral or transformed the
-   supported transverse integral to polar coordinates. Dropping the central
-   chart aperture globally would be invalid because the sine taper has
-   remote aliases. The exact polar and chart-product integral lemmas are now
-   available. `PreparedIntegralFactor.lean` now factors the **actual**
-   prepared ring's three-coordinate integral into axial and transverse
-   integrals without losing any original gate. The remaining transverse
-   product-measure step is now also proved. The support restriction,
-   chart-to-sine conversion and polar estimate are still required. A J0
-   claim remains blocked.
+3. `prepared_native_ring_J0_profile` now proves an all-direction, quantitative
+   `J₀` comparison for the **actual** narrow-ring initial preparation. It
+   carries the central chart aperture, axial factor, both `2π` measure
+   factors and smooth finite-width taper. The explicit error has a chart
+   term and a `1/512` radial halfwidth term. The bound grows with transverse
+   site distance; it does not establish a small relative error at every
+   site. It is for the uncut initial packet, not a later-time invariant
+   beam. The external Apache-2.0 `J₀` integral proof remains attributed in
+   `J0Angular.lean` and `THIRD_PARTY_NOTICES.md`.
 4. The result is on the free transverse tangent imported from Ehrenfest.
    It does not certify a nonlinear coupled Ψ–χ beam, Maxwell polarization,
    optical propagation, a detector, or an electron.
@@ -59,8 +44,9 @@ site and every tick in the declared window.
 ## Verdict
 
 The native finite-window theorem, **explicit nonzero continuous annular
-preparation**, exact J0 angular identity, and finite-mode control are
-substantive Lean results. The bridge from the prepared spectrum to a
-quantitative J0 profile and the finite-aperture center-motion gate remain
-open; do not label this repository a completed physical Bessel-beam
-derivation or submit it to LeanPool as one.
+preparation**, and initial quantitative `J₀` profile are substantive Lean
+results. The cut-packet center-motion and nonlinear Ψ–χ/Maxwell gates remain
+open. Submit only the scoped mathematical result. The Windows Lake full build
+currently aborts with a scheduler stack overflow after the guarded direct
+module checks pass; direct root compilation and all-declaration standard
+axiom audit pass. LeanPool precheck must still pass before submission.

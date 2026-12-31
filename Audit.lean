@@ -50,6 +50,7 @@ run_cmd do
 #check C19Bessel.narrowForwardRing_central_aperture_window
 #check C19Bessel.sine_sq_fourth_order
 #check C19Bessel.narrowForwardRing_radial_sine_error
+#check C19Bessel.prepared_native_ring_J0_profile
 #print axioms C19Bessel.native_annular_profile_window
 #print axioms C19Bessel.native_transverse_ring_window
 #print axioms C19Bessel.central_aperture_transverse_ring_window
@@ -67,4 +68,5 @@ run_cmd do
 #print axioms C19Bessel.fullAngleCosineExponentialKernel_eq_besselJZero
 #print axioms C19Bessel.narrowForwardRing_central_aperture_window
 #print axioms C19Bessel.narrowForwardRing_radial_sine_error
+#print axioms C19Bessel.prepared_native_ring_J0_profile
 

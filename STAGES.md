@@ -134,9 +134,17 @@ This compatibility branch carries the unchanged research proof sources from `42b
     a product at every point, including zeros and remote aliases.
     `prepared_ring_initial_integral_factors` proves the full initial ring
     Fourier integral is the product of its exact axial and transverse
-    integrals. The transverse conversion and `J₀` error remain open.
+    integrals. The transverse conversion and `J₀` error are closed in stage 18.
 17. **Passed for the actual transverse product measure:**
     `prepared_transverse_pair_integral` carries the exact prepared
     transverse factor from the `Fin 2` chart measure to the ordinary
     product measure on the centered Brillouin square. The support
-    restriction, sine substitution and `J₀` error remain open.
+    restriction, sine substitution and `J₀` error are closed in stage 18.
+18. **Passed for the initial prepared ring:**
+    `prepared_native_ring_J0_profile` connects the literal narrow-forward-ring
+    packet to an all-direction `J₀` profile. It retains the axial factor,
+    both `2π` chart factors, the finite-width radial mass and two explicit
+    error budgets: the sine-chart Jacobian/phase error and the `1/512`
+    radial halfwidth error. It concerns the uncut initial packet. Later-time
+    `J₀` persistence, a cut-packet center theorem and a fully coupled
+    Maxwell beam remain open.
