@@ -7,9 +7,9 @@ name = "LeanBesselDerivation"
 [[require]]
 name = "C19Core"
 git = "https://github.com/gpartin/C19Core.git"
-rev = "c4cc12f3c6b4e99cc7c6a2ce7bc9d0134d7729b7"
+rev = "0604380407f4bf6806e378802ae226bcc0826383"
 
 [[require]]
 name = "LeanAiryDerivation"
 git = "https://github.com/gpartin/LeanAiryDerivation.git"
-rev = "bf381bb7ee779f41684697808569a62f2b7c6e94"
+rev = "4edef5aa3b5ffb196af5de85ec268ece763d0d56"
