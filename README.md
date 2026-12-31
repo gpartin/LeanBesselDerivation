@@ -64,6 +64,8 @@ product-integral conversions. `PreparedIntegralFactor.lean` applies the product
 conversion to the actual prepared ring, yielding an exact axial/transverse
 integral factorization. Its transverse chart integral still needs a
 supported sine/polar conversion and quantitative `J₀` comparison.
+`TransversePlane.lean` now expresses that transverse integral on the
+ordinary centered Brillouin square with its original smooth factors.
 
 For a window ending at tick `N`, the field-amplitude error is at most
 

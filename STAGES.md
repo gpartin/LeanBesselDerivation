@@ -135,3 +135,8 @@ This compatibility branch carries the unchanged research proof sources from `42b
     `prepared_ring_initial_integral_factors` proves the full initial ring
     Fourier integral is the product of its exact axial and transverse
     integrals. The transverse conversion and `J₀` error remain open.
+17. **Passed for the actual transverse product measure:**
+    `prepared_transverse_pair_integral` carries the exact prepared
+    transverse factor from the `Fin 2` chart measure to the ordinary
+    product measure on the centered Brillouin square. The support
+    restriction, sine substitution and `J₀` error remain open.

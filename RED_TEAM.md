@@ -39,7 +39,8 @@ site and every tick in the declared window.
    available. `PreparedIntegralFactor.lean` now factors the **actual**
    prepared ring's three-coordinate integral into axial and transverse
    integrals without losing any original gate. The remaining transverse
-   chart-to-sine and supported polar estimate are still required. A J0
+   product-measure step is now also proved. The support restriction,
+   chart-to-sine conversion and polar estimate are still required. A J0
    claim remains blocked.
 4. The result is on the free transverse tangent imported from Ehrenfest.
    It does not certify a nonlinear coupled Ψ–χ beam, Maxwell polarization,

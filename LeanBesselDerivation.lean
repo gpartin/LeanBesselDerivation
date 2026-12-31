@@ -9,3 +9,4 @@ import LeanBesselDerivation.PreparedRingChart
 import LeanBesselDerivation.IdealPolar
 import LeanBesselDerivation.ChartFactorization
 import LeanBesselDerivation.PreparedIntegralFactor
+import LeanBesselDerivation.TransversePlane

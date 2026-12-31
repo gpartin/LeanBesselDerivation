@@ -174,3 +174,9 @@ chart gates and both radial tapers. The next open implication is to convert
 the transverse `Fin 2` chart integral into a supported sine-plane integral,
 then use `IdealPolar`, the `J₀` identity and radial-width bound. No prepared
 ring `J₀` estimate is claimed yet.
+
+`TransversePlane.lean` now proves that the actual transverse `Fin 2` chart
+integral equals the ordinary product-measure integral over the centered
+Brillouin square. The remaining conversion is to restrict that square to
+the occupied narrow band, change both angle coordinates to sine coordinates
+with the proved Jacobian, and compare the resulting radial taper to `J₀`.
