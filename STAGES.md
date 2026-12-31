@@ -16,11 +16,11 @@ certificate in 60 local checkouts. The public refresh failed because DNS could
 not resolve github.com; the last public snapshot is a coverage gap, not an
 absence theorem. The closest compatible providers are:
 
-- C19Core `c4cc12f3c6b4e99cc7c6a2ce7bc9d0134d7729b7`: unchanged native
+- C19Core `0604380407f4bf6806e378802ae226bcc0826383`: unchanged native
   action and centered update.
-- LeanEhrenfestDerivation `049346ea26f5c6586df445a10e1ab30d898239d9`:
+- LeanEhrenfestDerivation `2eb46302bfcd9a310312a8da2253eae2bb25d1e1`:
   `Ehrenfest.packet_recurrence`, the free transverse packet's exact recurrence.
-- LeanAiryDerivation `bf381bb7ee779f41684697808569a62f2b7c6e94`:
+- LeanAiryDerivation `4edef5aa3b5ffb196af5de85ec268ece763d0d56`:
   `C19Airy.chart_packet` and `C19Airy.native_parabolic_root`. Its cubic-phase
   Airy preparation is not a Bessel preparation.
 - LeanGouyDerivation `a6082140987fd584486a8356abcd3ffc55a44de7`:
@@ -51,21 +51,46 @@ absence theorem. The closest compatible providers are:
 No gate may be reported as the whole derivation until its statement connects
 the same prepared field, native update, and measured profile.
 
-## Current status (2026-12-29)
+## Research checkpoint (2026-12-30; verified on Lean 4.37.1)
+
+This compatibility branch carries the unchanged research proof sources from `42bc7d267cecf265f74f02bb08db70582bf8d00e` onto the shared Lean 4.37.0 dependency lock. The checkpoints below describe the original research verification; the shared-version replay is governed by hosted CI.
 
 1. **Passed:** imported `#check` and compiled provider application.
 2. **Passed in the free transverse tangent:** `exact_native_shell_history`.
 3. **Passed conditionally:** `native_transverse_ring_window`, with separate
    radial and axial widths and a sitewise finite-tick bound. The support
-   hypothesis still needs an explicit nonzero preparation.
+   hypothesis is discharged by the later nonzero continuous witnesses.
 4. **Passed conditionally for a finite spatial aperture:**
    `finite_aperture_domain` and `central_aperture_transverse_ring_window`
    transfer the bound to both initial layers cut to a finite box. Standard
-   Bessel `J₀` identification and nonzero longitudinal propagation remain open.
+   Bessel `J₀` identification remains open. Longitudinal intensity-center
+   motion is now proved for the uncut forward ring, not for the cut packet.
 5. **Passed for a separate finite-mode control:** `four_turn_transverse_radius`,
    `four_turn_axial_carrier`, `four_beam_nonzero`, `four_beam_native_step`, and
    `four_beam_aperture_cone` establish a nonzero four-direction ring with exact
    C19 evolution and finite-aperture causal agreement. A finite set of modes
    is not a continuous annular spectrum and does not prove a `J₀` profile.
-6. **Partial:** proof audit passes; physical and publication claim boundaries
+6. **Passed for a nonzero continuous annulus:** `ringWitness_nonzero`,
+   `ringWitness_support`, and `ringWitness_spectral_mass_positive` certify one
+   smooth torus spectrum on an explicit positive-inner-radius annulus.
+   `ringWitness_native_window` and `ringWitness_central_aperture_window`
+   transfer the native tick and finite spatial-aperture bounds to this exact
+   nonzero field. Its broad annulus is not a narrow J0 approximation, and its
+   axial band is centered at zero.
+7. **Partial:** proof audit passes; physical and publication claim boundaries
    are recorded in `RED_TEAM.md`.
+8. **Passed conditionally:** `forward_band_center_distance` and
+   `forward_band_strict_travel` derive an exact positive axial center-distance
+   bound from the native Ehrenfest identity for any nonzero smooth spectrum
+   with a verified one-sided velocity band. The current `ringWitness` has no
+   proved one-sided axial band. These theorems do not establish that this
+   particular annular preparation travels.
+9. **Passed for the uncut forward ring:** `forwardRing_nonzero`,
+   `forwardRing_ring_support`, `forwardRing_axial_support`,
+   `forwardRing_velocity_lower`, and `forwardRing_central_aperture_window`
+   certify a nonzero continuous annulus with positive axial native group
+   velocity and a finite native aperture window. `forwardRing_axis_smooth`,
+   `forwardRing_center_distance`, and `forwardRing_strict_travel` certify an
+   exact positive intensity-center displacement for this same uncut field.
+   The spatially cut field has a central-value bound, not a center-motion
+   theorem. Standard `J₀` identification remains open.
