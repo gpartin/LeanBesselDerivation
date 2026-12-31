@@ -180,3 +180,32 @@ integral equals the ordinary product-measure integral over the centered
 Brillouin square. The remaining conversion is to restrict that square to
 the occupied narrow band, change both angle coordinates to sine coordinates
 with the proved Jacobian, and compare the resulting radial taper to `J₀`.
+
+For the support restriction, the closest owner declarations are
+`narrowForwardRing_sine_shell`, `angle_sq_le_sine_sq`,
+`narrowForwardRing_nonzero`, and `narrow_ring_chart_box_support` at owner
+`52c7268`; the Airy provider's chart-gate support is at pinned revision
+`4edef5aa3b5ffb196af5de85ec268ece763d0d56`. The planned implication
+uses the nonzero axial component of the existing `narrowPoint` witness to
+transfer occupied full-spectrum support to the transverse factor. It keeps
+the same C19Core action, torus normalization and finite ring preparation.
+The mandatory `c19.py before` was retried for this goal, but its index build
+again stopped at the missing registered Higgs self-coupling checkout.
+
+`TransverseSupport.lean` now proves that the actual transverse factor vanishes
+outside a central `1/25` turn-coordinate square. It transfers the nonzero
+prepared axial witness to the full-ring support theorem, then replaces the
+restricted Brillouin measure by ordinary planar measure on that square.
+`TransverseRadial.lean` proves the original chart gates equal one wherever the
+actual radial taper is nonzero on the square. Its
+`prepared_ring_initial_radial_square` theorem consequently identifies the
+literal prepared native packet with an axial integral times a planar radial
+taper integral. `prepared_radial_taper_angle_support` tightens the nonzero
+taper support to `|2πv₀|,|2πv₁| ≤ 1/25`. These are exact identities for the
+declared preparation, not an ideal-ring substitution.
+
+The next required implication is to transfer that integral to angle and
+sine coordinates, retain both Jacobians, and apply the existing radial polar,
+full-angle `J₀`, radial-width, and chart-error lemmas to obtain one quantitative
+profile bound for the same prepared packet. The final `J₀` estimate is still
+open; the exact radial integral identity is the current highest bridge.
