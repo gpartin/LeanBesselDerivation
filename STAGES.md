@@ -117,3 +117,15 @@ This compatibility branch carries the unchanged research proof sources from `42b
     and `besselJZero_radial_lipschitz` control radial-width error. The actual
     `narrowForwardRing` packet has not yet been reduced to this taper
     integral. Thus the Bessel-profile gate and LeanPool readiness stay open.
+14. **Passed for the actual prepared chart and occupied support:**
+    `narrow_ring_initial_chart`, `radialSinSq_on_lift`,
+    `narrow_ring_exact_chart_factors`, `narrow_ring_chart_box_support`, and
+    `narrow_ring_transverse_aperture_on_support` connect the prepared spectrum
+    to the normalized chart, literal sine radius, finite support box, and
+    transverse gate plateau. The three-coordinate integral still needs
+    factorization and a supported polar change of variables.
+15. **Passed as general integral lemmas:** `ideal_radial_plane_polar` converts
+    a radial plane integral to polar coordinates with both transverse site
+    coordinates; `chart_integral_axial_transverse_factor` splits a factored
+    chart integral into axial and transverse integrals. Their hypotheses
+    have not yet been discharged for the prepared ring's literal integrand.

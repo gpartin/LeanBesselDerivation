@@ -5,3 +5,6 @@ import LeanBesselDerivation.AngularMismatch
 import LeanBesselDerivation.J0Angular
 import LeanBesselDerivation.SineChartIntegral
 import LeanBesselDerivation.BesselRadialBound
+import LeanBesselDerivation.PreparedRingChart
+import LeanBesselDerivation.IdealPolar
+import LeanBesselDerivation.ChartFactorization

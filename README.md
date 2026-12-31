@@ -56,6 +56,12 @@ measure comparison is still open for the **prepared spectrum**.
 integrated error bound; `BesselRadialBound.lean` proves the full-angle `J₀`
 radial-width bound. The proof still needs to factor the actual axial gate,
 reduce its torus Fourier integral to the radial taper, and apply those bounds.
+`PreparedRingChart.lean` now proves the exact prepared chart integral, its
+spectral factors and finite support box, and the transverse-gate plateau
+on occupied points. The axial integral and polar reduction remain open.
+`IdealPolar.lean` and `ChartFactorization.lean` prove the general polar and
+product-integral conversions. Their application to this exact ring remains
+the active proof step.
 
 For a window ending at tick `N`, the field-amplitude error is at most
 

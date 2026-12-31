@@ -30,8 +30,14 @@ site and every tick in the declared window.
    control the angular integration measure. `SineChartIntegral.lean` now
    supplies an exact chart substitution and generic weighted integral bound,
    and `BesselRadialBound.lean` supplies the `J₀` radial Lipschitz bound.
-   Neither has yet been applied to the full prepared torus spectrum, with
-   its axial gate and finite radial taper. A J0 claim remains blocked.
+   `PreparedRingChart.lean` now identifies the spectrum's exact chart
+   integral, finite support box, factorization and transverse aperture
+   plateau. It has not yet separated the axial integral or transformed the
+   supported transverse integral to polar coordinates. Dropping the central
+   chart aperture globally would be invalid because the sine taper has
+   remote aliases. The exact polar and chart-product integral lemmas are now
+   available, but the prepared integrand has not yet been factored into their
+   required form. A J0 claim remains blocked.
 4. The result is on the free transverse tangent imported from Ehrenfest.
    It does not certify a nonlinear coupled Ψ–χ beam, Maxwell polarization,
    optical propagation, a detector, or an electron.

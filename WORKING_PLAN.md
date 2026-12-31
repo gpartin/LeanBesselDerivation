@@ -128,3 +128,39 @@ angle integral; apply the exact sine substitution and prove the radial
 taper is integrable and nonnegative; use polar change of variables and the
 full-angle identity; then apply the radial-width and chart-error bounds.
 No quantitative `J₀` profile theorem for the prepared ring is yet proved.
+
+For the next exact prepared-integral bridge, the nearest provider statement is
+`C19Airy.chart_packet` in Airy pin
+`4edef5aa3b5ffb196af5de85ec268ece763d0d56`: it already rewrites the
+same `Ehrenfest.packetAt` Fourier synthesis using the normalized torus chart.
+`C19Airy.axisCharacter_on_lift` at that pin identifies each chart character
+with its real angle. The owner `narrowForwardRing` and
+`narrowForwardRing_transverse_chart_plateau` are at `4e711fb` (C19Core pin
+`0604380407f4bf6806e378802ae226bcc0826383`). The source action, packet
+field type, torus normalization and lattice units agree. I will import and
+apply `chart_packet` directly to the prepared spectrum before any further
+measure conversion; the missing implication is factorization of that exact
+three-coordinate chart integral and its radial taper. Public provider search
+is unavailable while DNS is down; the `c19.py before` run also stopped on
+the registered but absent Higgs self-coupling checkout.
+
+`PreparedRingChart.lean` now applies `C19Airy.chart_packet` directly to the
+actual `narrowForwardRing` at its prepared layer. It exposes all spectral
+factors on that chart, proves the radial factor is exactly
+`sin(radians u 0)^2 + sin(radians u 1)^2`, shows every nonzero chart value
+lies inside the finite Fourier box, and proves the transverse aperture
+factors equal one on occupied points. The axial aperture and gate remain
+explicit. The next implication is a supported three-coordinate integral
+factorization, not another support estimate. It must restrict to the central
+chart box before removing aperture factors: the radial sine taper alone has
+remote torus aliases.
+
+`IdealPolar.lean` now compiles an exact polar-coordinate formula for a radial
+plane Fourier integral with both transverse site coordinates retained.
+`ChartFactorization.lean` compiles the normalized chart measure's exact
+axial/transverse product-integral identity using Mathlib's
+`measurePreserving_piFinSuccAbove` and `integral_prod_mul`. These are still
+general tools. The first missing prepared-ring theorem is an equality of its
+literal chart integrand with a product of one transverse factor and one axial
+factor; the chart factorization theorem can then be applied. A supported
+transverse sine substitution and radial-width comparison follow that equality.
