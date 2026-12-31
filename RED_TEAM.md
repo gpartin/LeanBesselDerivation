@@ -1,4 +1,4 @@
-# Red-team review — 2026-12-29
+# Red-team review — 2026-12-30
 
 ## Proofs checked
 
@@ -28,20 +28,18 @@ site and every tick in the declared window.
 5. The bound grows linearly with tick count. It establishes a finite window
    only when the right-hand side is small under a chosen preparation. The
    central theorem requires the aperture radius to cover all `N` C19 steps.
-6. The reference carrier has no nonzero longitudinal momentum or proved
-   distance-traveled readout. The finite-mode control adds a common axial
-   momentum, but a phase carrier is not an envelope speed or distance
-   measurement. The continuous witness has an axial band centered at zero.
-   `forward_band_center_distance` gives the exact distance consequence of
-   a one-sided axial velocity band. A second nonzero continuous witness
-   now has a positive axial group-velocity lower bound, but its axial
-   selector has no compiled `AxisSmooth` certificate. The center-distance
-   theorem cannot yet be applied to it. These remain finite-time
-   central-profile results.
+6. The forward-selected continuous witness has a proved axial smoothness
+   certificate, positive group-velocity lower bound and exact uncut
+   intensity-center displacement of at least `n * dt / 100`. This readout
+   uses external lattice coordinates and the free transverse tangent.
+   The spatially cut packet has a finite-window central-field bound but no
+   proved center-motion bound. The separate four-mode carrier is not used as
+   evidence for continuous-ring center travel.
 
 ## Verdict
 
 The native finite-window theorem, **explicit nonzero continuous annular
-preparation**, and finite-mode control are substantive Lean results. Standard
-Bessel profile and longitudinal propagation gates remain open; do not label this repository
-a completed physical Bessel-beam derivation or submit it to LeanPool as one.
+preparation**, and finite-mode control are substantive Lean results. The
+standard Bessel profile gate and finite-aperture center-motion gate remain
+open; do not label this repository a completed physical Bessel-beam derivation
+or submit it to LeanPool as one.

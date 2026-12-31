@@ -12,7 +12,7 @@ def main() -> None:
         ".".join(source.relative_to(root).with_suffix("").parts)
         for source in (root / package).rglob("*.lean")
     }
-    lake = ["lake", *sys.argv[1:]]
+    lake = ["lake", "--log-level=error", *sys.argv[1:]]
     subprocess.run([*lake, "build", *sorted(modules)], cwd=root, check=True)
     result = subprocess.run(
         [*lake, "env", "lean", "Audit.lean"],

@@ -69,8 +69,62 @@ theorem axialGate_positive_support {cut : ℝ} (hcut : 0 < cut)
     exact hx hz
   exact sub_pos.mp ((div_pos_iff_of_pos_right hcut).mp hd)
 
+private def axialGateSlope (cut : ℝ) (x : Torus) : ℝ :=
+  deriv Real.smoothTransition (((axisCharacter 2 x).im - cut) / cut) *
+    ((axisCharacter 2 x * (Complex.I * (2 * Real.pi : ℂ))).im / cut)
+
+private theorem axialGateSlope_continuous (cut : ℝ) :
+    Continuous (axialGateSlope cut) := by
+  have hdc : Continuous (deriv Real.smoothTransition) :=
+    (Real.smoothTransition.contDiff (n := 1)).continuous_deriv_one
+  have hzc := (axisCharacter 2).continuous
+  have hi := Complex.continuous_im.comp hzc
+  have hdz : Continuous (fun x : Torus =>
+      (axisCharacter 2 x * (Complex.I * (2 * Real.pi : ℂ))).im) :=
+    Complex.continuous_im.comp (hzc.mul continuous_const)
+  exact (hdc.comp ((hi.sub continuous_const).div_const cut)).mul
+    (hdz.div_const cut)
+
+set_option maxHeartbeats 1000000 in
+private theorem axialGate_real_along (cut : ℝ) (x : Torus) (t : ℝ) :
+    HasDerivAt (fun u => axialGate cut (axisShift 2 u x))
+      (axialGateSlope cut (axisShift 2 t x)) t := by
+  have hz : HasDerivAt (fun u => axisCharacter 2 (axisShift 2 u x))
+      (axisCharacter 2 (axisShift 2 t x) *
+        (Complex.I * (2 * Real.pi : ℂ))) t := by
+    simpa [Pi.single_apply, mul_assoc] using character_along 2 2 t x
+  have hi := Complex.imCLM.hasFDerivAt.comp_hasDerivAt t hz
+  have hg : HasDerivAt
+      (fun u => ((axisCharacter 2 (axisShift 2 u x)).im - cut) / cut)
+      ((axisCharacter 2 (axisShift 2 t x) *
+        (Complex.I * (2 * Real.pi : ℂ))).im / cut) t := by
+    simpa using (hi.sub_const cut).div_const cut
+  have ht : HasDerivAt Real.smoothTransition
+      (deriv Real.smoothTransition
+        (((axisCharacter 2 (axisShift 2 t x)).im - cut) / cut))
+      (((axisCharacter 2 (axisShift 2 t x)).im - cut) / cut) :=
+    ((Real.smoothTransition.contDiff (n := 1)).differentiable
+      (by norm_num) _).hasDerivAt
+  dsimp only [axialGate, axialGateSlope]
+  exact ht.comp t hg
+
+private theorem axialGate_along (cut : ℝ) (x : Torus) (t : ℝ) :
+    HasDerivAt (fun u => (axialGate cut (axisShift 2 u x) : ℂ))
+      (axialGateSlope cut (axisShift 2 t x) : ℂ) t :=
+  (axialGate_real_along cut x t).ofReal_comp
+
+def axialGate_axis_smooth (cut : ℝ) :
+    AxisSmooth 2 (axialGateSpectrum cut) :=
+  ⟨⟨fun x => (axialGateSlope cut x : ℂ),
+    Complex.continuous_ofReal.comp (axialGateSlope_continuous cut)⟩,
+    fun x t => axialGate_along cut x t⟩
+
 def forwardRing (cut : ℝ) : Spectrum :=
   smoothRing (1/32) (1/8) (1/4) * axialGateSpectrum cut
+
+def forwardRing_axis_smooth (cut : ℝ) : AxisSmooth 2 (forwardRing cut) :=
+  spectrum_mul_axis_smooth (smoothRing_axis_smooth _ _ _)
+    (axialGate_axis_smooth cut)
 
 theorem forwardRing_ring_support (cut : ℝ) :
     HasTransverseRingSupport (forwardRing cut) (9/32) (325/4096)
@@ -204,6 +258,26 @@ theorem forwardRing_velocity_lower (dt : ℝ) (hs : StableStep dt)
   unfold velocity
   apply (le_div_iff₀ hrpos).2
   nlinarith
+
+/-- The nonzero forward annular packet has an exact positive intensity-center
+displacement under the native free C19 tangent recurrence. -/
+theorem forwardRing_center_distance (dt : ℝ) (hs : StableStep dt)
+    (n : ℕ) :
+    (n : ℝ) * dt * (1/100 : ℝ) ≤
+      center 2 (packetAt dt (forwardRing (1/10)) n) -
+        center 2 (packetAt dt (forwardRing (1/10)) 0) := by
+  apply forward_band_center_distance hs (forwardRing_axis_smooth (1/10))
+    (fun x hx => forwardRing_velocity_lower dt hs hx)
+    forwardPoint forwardRing_nonzero n
+
+theorem forwardRing_strict_travel (dt : ℝ) (hs : StableStep dt)
+    (n : ℕ) (hn : 0 < n) :
+    center 2 (packetAt dt (forwardRing (1/10)) 0) <
+      center 2 (packetAt dt (forwardRing (1/10)) n) := by
+  apply forward_band_strict_travel hs (by norm_num)
+    (forwardRing_axis_smooth (1/10))
+    (fun x hx => forwardRing_velocity_lower dt hs hx)
+    forwardPoint forwardRing_nonzero n hn
 
 theorem forwardRing_native_window
     {dt : ℝ} (hdt : 0 < dt) (hsmall : dt ≤ 1/25)

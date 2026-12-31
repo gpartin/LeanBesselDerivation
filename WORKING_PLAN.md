@@ -7,13 +7,13 @@ same field. The V3.7 C19 action and centered update remain unchanged.
 
 ## Discovery and assumption audit
 
-- C19Core `c4cc12f3c6b4e99cc7c6a2ce7bc9d0134d7729b7` defines the native
+- C19Core `8bf753e0ad5423692f08911c2234b47bc747c0b5` defines the native
   action and C19 tangent. This is the action authority; it is not a nonlinear
   beam theorem.
-- LeanEhrenfestDerivation `049346ea26f5c6586df445a10e1ab30d898239d9`
+- LeanEhrenfestDerivation `7249d57f0f4393d9fec7b3a7575cfed15d49b6f6`
   supplies `Ehrenfest.packet_recurrence` and the continuous torus spectrum.
   `Providers.lean` already compiles an application to the same field.
-- LeanAiryDerivation `bf381bb7ee779f41684697808569a62f2b7c6e94`
+- LeanAiryDerivation `2343d7515f8f254b280d14608a462a8d368d62c9`
   supplies `C19Airy.chartGate_angle_support`,
   `C19Airy.axisCharacter_on_lift`, and `C19Airy.chart_integral`.
   Their coordinate gate and chart integration may be reused; their cubic
@@ -36,19 +36,19 @@ same field. The V3.7 C19 action and centered update remain unchanged.
 3. Establish the angular integral identity for standard `Complex.besselJ 0`
    or a proved series approximation for the same spectrum, with a finite
    radial and axial width error.
-4. **Conditional theorem passed:** the existing Ehrenfest intensity-center
-   readout gives a lower longitudinal distance bound for a nonzero smooth
-   spectrum whose native axial velocity has a positive lower bound on its
-   spectral support. **Open for this witness:** prove the axial selector's
-   `AxisSmooth` derivative certificate and apply the bound to the same field.
-   An axial Fourier phase by itself is not travel.
+4. **Passed for the uncut forward ring:** `forwardRing_axis_smooth` certifies
+   the axial selector's derivative, and `forwardRing_center_distance` applies
+   the exact Ehrenfest identity and native group-velocity bound to the same
+   nonzero spectrum. Its intensity center advances at least `n * dt / 100`.
+   The finite-aperture result is a central-field bound, not a center theorem
+   for the spatially cut preparation.
 
    A second `forwardRing` now has a nonzero point, positive spectral weight,
    transverse ring support, positive axial spectral sign, a proved group-
    velocity lower bound, and the finite-aperture native window. The
-   uncompiled derivative scratch attempts are preserved outside the owner
-   repository under `C19/Workspace/local/research/bessel/` and make no
-   theorem claim.
+   earlier derivative scratch attempts are preserved outside the owner
+   repository under `C19/Workspace/local/research/bessel/`; the successful
+   derivative certificate is now in `ForwardRing.lean`.
 
 The present result remains a free transverse tangent in external lattice
 coordinates. It is not a nonlinear Maxwell beam or material detector result.

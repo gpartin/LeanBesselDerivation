@@ -16,11 +16,11 @@ certificate in 60 local checkouts. The public refresh failed because DNS could
 not resolve github.com; the last public snapshot is a coverage gap, not an
 absence theorem. The closest compatible providers are:
 
-- C19Core `c4cc12f3c6b4e99cc7c6a2ce7bc9d0134d7729b7`: unchanged native
+- C19Core `8bf753e0ad5423692f08911c2234b47bc747c0b5`: unchanged native
   action and centered update.
-- LeanEhrenfestDerivation `049346ea26f5c6586df445a10e1ab30d898239d9`:
+- LeanEhrenfestDerivation `7249d57f0f4393d9fec7b3a7575cfed15d49b6f6`:
   `Ehrenfest.packet_recurrence`, the free transverse packet's exact recurrence.
-- LeanAiryDerivation `bf381bb7ee779f41684697808569a62f2b7c6e94`:
+- LeanAiryDerivation `2343d7515f8f254b280d14608a462a8d368d62c9`:
   `C19Airy.chart_packet` and `C19Airy.native_parabolic_root`. Its cubic-phase
   Airy preparation is not a Bessel preparation.
 - LeanGouyDerivation `a6082140987fd584486a8356abcd3ffc55a44de7`:
@@ -51,7 +51,7 @@ absence theorem. The closest compatible providers are:
 No gate may be reported as the whole derivation until its statement connects
 the same prepared field, native update, and measured profile.
 
-## Current status (2026-12-29)
+## Current status (2026-12-30; Lean 4.37.1)
 
 1. **Passed:** imported `#check` and compiled provider application.
 2. **Passed in the free transverse tangent:** `exact_native_shell_history`.
@@ -61,7 +61,8 @@ the same prepared field, native update, and measured profile.
 4. **Passed conditionally for a finite spatial aperture:**
    `finite_aperture_domain` and `central_aperture_transverse_ring_window`
    transfer the bound to both initial layers cut to a finite box. Standard
-   Bessel `J₀` identification and nonzero longitudinal propagation remain open.
+   Bessel `J₀` identification remains open. Longitudinal intensity-center
+   motion is now proved for the uncut forward ring, not for the cut packet.
 5. **Passed for a separate finite-mode control:** `four_turn_transverse_radius`,
    `four_turn_axial_carrier`, `four_beam_nonzero`, `four_beam_native_step`, and
    `four_beam_aperture_cone` establish a nonzero four-direction ring with exact
@@ -82,11 +83,12 @@ the same prepared field, native update, and measured profile.
    with a verified one-sided velocity band. The current `ringWitness` has no
    proved one-sided axial band. These theorems do not establish that this
    particular annular preparation travels.
-9. **Passed as separate preparation, with one bridge open:** `forwardRing_nonzero`,
+9. **Passed for the uncut forward ring:** `forwardRing_nonzero`,
    `forwardRing_ring_support`, `forwardRing_axial_support`,
    `forwardRing_velocity_lower`, and `forwardRing_central_aperture_window`
    certify a nonzero continuous annulus with positive axial native group
-   velocity and a finite native aperture window. `smoothRing_axis_smooth`
-   covers the unselected ring. The axial selector's `AxisSmooth` certificate
-   has not compiled, so no theorem yet concludes a nonzero center distance
-   for this particular forward ring.
+   velocity and a finite native aperture window. `forwardRing_axis_smooth`,
+   `forwardRing_center_distance`, and `forwardRing_strict_travel` certify an
+   exact positive intensity-center displacement for this same uncut field.
+   The spatially cut field has a central-value bound, not a center-motion
+   theorem. Standard `J₀` identification remains open.

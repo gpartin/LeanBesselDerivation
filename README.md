@@ -35,8 +35,11 @@ annular witness still requires a one-sided axial spectral band.
 `ForwardRing.lean` constructs a second nonzero continuous ring with a smooth
 axial selector. Lean proves its axial spectral sign, a positive native axial
 group-velocity lower bound, and the same finite-aperture profile window.
-The selector's `AxisSmooth` certificate is still open, so the center-distance
-theorem is not yet applied to this field.
+`forwardRing_axis_smooth` and `forwardRing_center_distance` now prove that the
+uncut forward ring's intensity center advances at least `n * dt / 100` over
+`n` native ticks; `forwardRing_strict_travel` gives a strict advance for every
+positive tick. The finite-aperture theorem controls the central field value,
+not the cut packet's center.
 
 For a window ending at tick `N`, the field-amplitude error is at most
 
@@ -52,12 +55,8 @@ shape. `central_aperture_transverse_ring_window` is the combined theorem.
 - Prove its initial transverse profile is the standard order-zero Bessel
   function or bound its difference from that profile. No such identity is
   currently in the proof.
-- Derive a nonzero longitudinal transport and finite-distance readout. The
-  four-direction control has an axial phase carrier, while the explicit
-  original continuous witness has an axial band centered at zero. The
-  forward-selected witness has positive group velocity, but its smoothness
-  bridge to the center theorem has not compiled. Neither yet establishes
-  a certified moving intensity center for that same field.
+- Extend the forward ring's proved uncut intensity-center motion to the
+  spatially cut preparation, with a stated aperture-dependent error bound.
 - Connect this free transverse tangent beam to a fully live nonlinear Ψ–χ
   radiation state or an operational optical detector. The present theorem is
   a matter-wave tangent result in external lattice coordinates.
