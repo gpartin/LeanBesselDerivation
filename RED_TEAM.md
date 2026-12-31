@@ -36,8 +36,11 @@ site and every tick in the declared window.
    supported transverse integral to polar coordinates. Dropping the central
    chart aperture globally would be invalid because the sine taper has
    remote aliases. The exact polar and chart-product integral lemmas are now
-   available, but the prepared integrand has not yet been factored into their
-   required form. A J0 claim remains blocked.
+   available. `PreparedIntegralFactor.lean` now factors the **actual**
+   prepared ring's three-coordinate integral into axial and transverse
+   integrals without losing any original gate. The remaining transverse
+   chart-to-sine and supported polar estimate are still required. A J0
+   claim remains blocked.
 4. The result is on the free transverse tangent imported from Ehrenfest.
    It does not certify a nonlinear coupled Ψ–χ beam, Maxwell polarization,
    optical propagation, a detector, or an electron.

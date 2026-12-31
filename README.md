@@ -60,8 +60,10 @@ reduce its torus Fourier integral to the radial taper, and apply those bounds.
 spectral factors and finite support box, and the transverse-gate plateau
 on occupied points. The axial integral and polar reduction remain open.
 `IdealPolar.lean` and `ChartFactorization.lean` prove the general polar and
-product-integral conversions. Their application to this exact ring remains
-the active proof step.
+product-integral conversions. `PreparedIntegralFactor.lean` applies the product
+conversion to the actual prepared ring, yielding an exact axial/transverse
+integral factorization. Its transverse chart integral still needs a
+supported sine/polar conversion and quantitative `J₀` comparison.
 
 For a window ending at tick `N`, the field-amplitude error is at most
 

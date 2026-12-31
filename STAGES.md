@@ -129,3 +129,9 @@ This compatibility branch carries the unchanged research proof sources from `42b
     coordinates; `chart_integral_axial_transverse_factor` splits a factored
     chart integral into axial and transverse integrals. Their hypotheses
     have not yet been discharged for the prepared ring's literal integrand.
+16. **Passed for the actual prepared axial/transverse split:**
+    `prepared_ring_integrand_factors` proves the literal chart integrand is
+    a product at every point, including zeros and remote aliases.
+    `prepared_ring_initial_integral_factors` proves the full initial ring
+    Fourier integral is the product of its exact axial and transverse
+    integrals. The transverse conversion and `J₀` error remain open.

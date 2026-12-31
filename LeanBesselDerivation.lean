@@ -8,3 +8,4 @@ import LeanBesselDerivation.BesselRadialBound
 import LeanBesselDerivation.PreparedRingChart
 import LeanBesselDerivation.IdealPolar
 import LeanBesselDerivation.ChartFactorization
+import LeanBesselDerivation.PreparedIntegralFactor

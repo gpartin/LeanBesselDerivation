@@ -164,3 +164,13 @@ general tools. The first missing prepared-ring theorem is an equality of its
 literal chart integrand with a product of one transverse factor and one axial
 factor; the chart factorization theorem can then be applied. A supported
 transverse sine substitution and radial-width comparison follow that equality.
+
+`PreparedIntegralFactor.lean` now closes that first missing theorem:
+`prepared_ring_integrand_factors` is an all-chart-point factorization of the
+actual narrow ring, and `prepared_ring_initial_integral_factors` is the exact
+axial/transverse product of its prepared Fourier integral. The axial factor
+keeps the original chart and forward gates; the transverse factor keeps both
+chart gates and both radial tapers. The next open implication is to convert
+the transverse `Fin 2` chart integral into a supported sine-plane integral,
+then use `IdealPolar`, the `J₀` identity and radial-width bound. No prepared
+ring `J₀` estimate is claimed yet.
