@@ -41,6 +41,13 @@ run_cmd do
 #check C19Bessel.forwardRing_center_distance
 #check C19Bessel.forwardRing_strict_travel
 #check C19Bessel.forwardRing_central_aperture_window
+#check C19Bessel.j0_origin
+#check C19Bessel.j0_second_deriv_origin
+#check C19Bessel.fullAngleCosineExponentialKernel_eq_besselJZero
+#check C19Bessel.narrowForwardRing_nonzero
+#check C19Bessel.narrowForwardRing_ring_support
+#check C19Bessel.narrowForwardRing_center_distance
+#check C19Bessel.narrowForwardRing_central_aperture_window
 #print axioms C19Bessel.native_annular_profile_window
 #print axioms C19Bessel.native_transverse_ring_window
 #print axioms C19Bessel.central_aperture_transverse_ring_window
@@ -55,4 +62,6 @@ run_cmd do
 #print axioms C19Bessel.forwardRing_center_distance
 #print axioms C19Bessel.forwardRing_strict_travel
 #print axioms C19Bessel.forwardRing_central_aperture_window
+#print axioms C19Bessel.fullAngleCosineExponentialKernel_eq_besselJZero
+#print axioms C19Bessel.narrowForwardRing_central_aperture_window
 

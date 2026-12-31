@@ -1,4 +1,4 @@
-# Red-team review — 2026-12-30
+# Red-team review — 2026-12-31
 
 ## Proofs checked
 
@@ -19,9 +19,13 @@ site and every tick in the declared window.
    inside the shrinking C19 domain of dependence. Outside that finite cone,
    truncation widens the spectrum and no profile bound is claimed.
 3. The reference profile is `Ehrenfest.synthesis F`, not a proved `J₀`
-   radial profile. Mathlib's current Bessel file lists Bessel integral
-   identities as future work, so the order-zero angular identity requires a
-   separate proof or explicit series comparison.
+   radial profile. `J0Angular.lean` now proves the exact full-angle integral
+   identity for Mathlib's `Complex.besselJ 0`, with source attribution.
+   `NarrowRing.lean` proves a nonzero tighter spectrum, chart plateau,
+   native center travel, and a finite-aperture central-field window. No
+   theorem yet rewrites this spectrum's torus integral as a uniform angular
+   integral with a controlled radial and axial error. Its radial support is
+   only a necessary condition; a J0 claim remains blocked.
 4. The result is on the free transverse tangent imported from Ehrenfest.
    It does not certify a nonlinear coupled Ψ–χ beam, Maxwell polarization,
    optical propagation, a detector, or an electron.
@@ -39,7 +43,8 @@ site and every tick in the declared window.
 ## Verdict
 
 The native finite-window theorem, **explicit nonzero continuous annular
-preparation**, and finite-mode control are substantive Lean results. The
-standard Bessel profile gate and finite-aperture center-motion gate remain
-open; do not label this repository a completed physical Bessel-beam derivation
-or submit it to LeanPool as one.
+preparation**, exact J0 angular identity, and finite-mode control are
+substantive Lean results. The bridge from the prepared spectrum to a
+quantitative J0 profile and the finite-aperture center-motion gate remain
+open; do not label this repository a completed physical Bessel-beam
+derivation or submit it to LeanPool as one.

@@ -23,8 +23,24 @@ same field. The V3.7 C19 action and centered update remain unchanged.
   four-mode control, not a continuous annular spectrum.
 - Mathlib's `Complex.besselJ` defines the standard function through a
   regularized hypergeometric series. Its Bessel integral identity is marked
-  TODO, so a proof that a circular angular average equals `besselJ 0` must
-  be supplied rather than assumed.
+  TODO. `J0Angular.lean` now supplies the exact full-angle identity, adapted
+  with Apache-2.0 attribution from `eragasa/projectkoios-formal` and its
+  cited `naoki-cpp/LeanCondensedMatter` proof. The identity was compiled
+  against the pinned Lean 4.37.0 environment; it has not yet been applied
+  to the prepared C19 spectrum.
+- The current `forwardRing` is broad: its certified radial width is
+  `323/4096` against squared radius `325/4096`. Its chart product also does
+  not establish uniform angular weight. An exact or small-error `J₀` claim
+  cannot follow from the existing support theorem alone. A narrower,
+  angularly controlled preparation and the missing Mathlib angular identity
+  are separate proof obligations; neither may be replaced by a formal name.
+- The renewed discovery call on 2026-12-31 encountered a missing
+  `LeanWardIdentityDerivation` checkout in the former workspace registry,
+  and a missing `LeanHiggsSelfCouplingDerivation` checkout in the staged
+  workspace registry.
+  This is a discovery coverage gap. The compatible Core, Ehrenfest and Airy
+  declarations above were inspected directly, and the shared 4.37.0 research
+  preflight passed.
 
 ## Required implications
 
@@ -33,22 +49,32 @@ same field. The V3.7 C19 action and centered update remain unchanged.
    finite outer radius; prove support and positive spectral mass.
 2. **Passed:** transfer that exact spectrum through the existing native
    recurrence and finite-aperture cone. The four-mode witness remains distinct.
-3. Establish the angular integral identity for standard `Complex.besselJ 0`
-   or a proved series approximation for the same spectrum, with a finite
-   radial and axial width error.
-4. **Passed for the uncut forward ring:** `forwardRing_axis_smooth` certifies
+3. **Passed as a standalone identity:** the exact angular integral equals
+   `2π * Complex.besselJ 0`; `J0Local.lean` also proves the origin value,
+   first derivative and quadratic coefficient. **Open for this beam:** prove
+   the prepared spectrum's angular measure and radial/axial width error
+   imply a quantitative J0 profile. Its support bounds alone do not imply
+   angular uniformity.
+4. **Passed for the uncut forward ring and the narrower ring:** `forwardRing_axis_smooth` certifies
    the axial selector's derivative, and `forwardRing_center_distance` applies
    the exact Ehrenfest identity and native group-velocity bound to the same
    nonzero spectrum. Its intensity center advances at least `n * dt / 100`.
    The finite-aperture result is a central-field bound, not a center theorem
    for the spatially cut preparation.
 
-   A second `forwardRing` now has a nonzero point, positive spectral weight,
+   The `forwardRing` has a nonzero point, positive spectral weight,
    transverse ring support, positive axial spectral sign, a proved group-
    velocity lower bound, and the finite-aperture native window. The
    earlier derivative scratch attempts are preserved outside the owner
    repository under `C19/Workspace/local/research/bessel/`; the successful
    derivative certificate is now in `ForwardRing.lean`.
+
+   `narrowForwardRing (9/256)` adds a second radial taper to that same
+   field. Lean proves it is nonzero, has a strict radial shell, occupies only
+   the transverse chart plateaus, and retains the exact uncut-center motion
+   and central finite-aperture window. Its certified squared transverse
+   radius/width are `2981/2621440` and `421/2621440`. The taper does not
+   by itself make angular weights uniform.
 
 The present result remains a free transverse tangent in external lattice
 coordinates. It is not a nonlinear Maxwell beam or material detector result.

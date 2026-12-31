@@ -41,6 +41,14 @@ uncut forward ring's intensity center advances at least `n * dt / 100` over
 positive tick. The finite-aperture theorem controls the central field value,
 not the cut packet's center.
 
+`NarrowRing.lean` narrows that same forward ring and proves a nonzero spectrum,
+explicit shell support, uncut axial center travel, and the central finite
+aperture window. `J0Local.lean` proves the standard `J₀` origin derivatives;
+`J0Angular.lean` proves its exact full-angle integral identity. The latter
+proof is adapted from published Apache-2.0 work credited in its header and
+`THIRD_PARTY_NOTICES.md`. These results do not yet identify the C19 ring's
+Fourier profile with `J₀`.
+
 For a window ending at tick `N`, the field-amplitude error is at most
 
 `N [3 dt r velocityBudget(dt,r) + dt (6/19) (radialWidth + axialWidth^2)] spectralMass(F)`.
@@ -52,9 +60,10 @@ shape. `central_aperture_transverse_ring_window` is the combined theorem.
 
 ## Open gates
 
-- Prove its initial transverse profile is the standard order-zero Bessel
-  function or bound its difference from that profile. No such identity is
-  currently in the proof.
+- Bound the difference between this ring's actual Fourier profile and the
+  standard order-zero Bessel function. The exact angular identity is proved,
+  but the prepared torus spectrum's angular measure and radial/axial error
+  have not been connected to it.
 - Extend the forward ring's proved uncut intensity-center motion to the
   spatially cut preparation, with a stated aperture-dependent error bound.
 - Connect this free transverse tangent beam to a fully live nonlinear Ψ–χ

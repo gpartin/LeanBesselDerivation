@@ -51,7 +51,7 @@ absence theorem. The closest compatible providers are:
 No gate may be reported as the whole derivation until its statement connects
 the same prepared field, native update, and measured profile.
 
-## Research checkpoint (2026-12-30; verified on Lean 4.37.1)
+## Research checkpoint (2026-12-31; verified on shared Lean 4.37.0)
 
 This compatibility branch carries the unchanged research proof sources from `42bc7d267cecf265f74f02bb08db70582bf8d00e` onto the shared Lean 4.37.0 dependency lock. The checkpoints below describe the original research verification; the shared-version replay is governed by hosted CI.
 
@@ -94,3 +94,14 @@ This compatibility branch carries the unchanged research proof sources from `42b
    exact positive intensity-center displacement for this same uncut field.
    The spatially cut field has a central-value bound, not a center-motion
    theorem. Standard `J₀` identification remains open.
+10. **Passed for the narrower uncut ring:** `narrowForwardRing_nonzero`,
+    `narrowForwardRing_ring_support`, `narrowForwardRing_center_distance`,
+    and `narrowForwardRing_central_aperture_window` certify the same
+    preparation's nonzero spectrum, tighter shell, positive center travel,
+    and central finite-aperture field window. Angular uniformity is open.
+11. **Passed for the mathematical kernel only:**
+    `fullAngleCosineExponentialKernel_eq_besselJZero` proves the exact
+    full-angle `J₀` identity. The owner proof still needs a theorem relating
+    the actual torus spectrum and its angular weighting to that kernel, with
+    explicit radial and axial error. That is the first remaining scientific
+    gate before a completed Bessel-profile claim or LeanPool submission.
