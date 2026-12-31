@@ -105,3 +105,8 @@ This compatibility branch carries the unchanged research proof sources from `42b
     the actual torus spectrum and its angular weighting to that kernel, with
     explicit radial and axial error. That is the first remaining scientific
     gate before a completed Bessel-profile claim or LeanPool submission.
+12. **Passed for the occupied-ring radius chart:**
+    `narrowForwardRing_radial_sine_error` bounds the squared-radius mismatch
+    by `(2/3) * (1/25)^4`. This does not yet transfer the torus measure to a
+    uniform angular measure. The actual Fourier-to-J0 profile theorem is
+    still open.

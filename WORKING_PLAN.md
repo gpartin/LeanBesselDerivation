@@ -77,5 +77,18 @@ same field. The V3.7 C19 action and centered update remain unchanged.
    radius/width are `2981/2621440` and `421/2621440`. The taper does not
    by itself make angular weights uniform.
 
+## Quantitative chart mismatch (2026-12-31)
+
+`AngularMismatch.lean` now proves, for every occupied point of the exact
+`narrowForwardRing (9/256)`, that the squared-radius difference between
+the C19 Fourier chart and the sine-coordinate taper is at most
+`(2/3) * (1/25)^4`. This follows from the fourth-order sine-square error
+and the proved support, not from fitted data. The bound is about
+`1.71e-6` in squared lattice momentum. It controls **radius coordinates**;
+it does not bound the Jacobian of the sine-to-angle measure or establish
+uniform angular weighting. The next theorem must compare the actual torus
+Fourier integral with a radially weighted plane integral, then use the
+already-proved full-angle J0 identity and a radial-width estimate.
+
 The present result remains a free transverse tangent in external lattice
 coordinates. It is not a nonlinear Maxwell beam or material detector result.

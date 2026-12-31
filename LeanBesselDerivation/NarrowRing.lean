@@ -126,7 +126,7 @@ theorem narrowForwardRing_nonzero :
   exact mul_ne_zero (mul_ne_zero (by exact_mod_cast hinner)
     (by exact_mod_cast hax)) (by exact_mod_cast houter)
 
-private theorem angle_sq_le_sine_sq {t : ℝ} (ht : |t| ≤ 9/32) :
+theorem angle_sq_le_sine_sq {t : ℝ} (ht : |t| ≤ 9/32) :
     t ^ 2 ≤ (21/20 : ℝ) * (Real.sin t) ^ 2 := by
   have herr := sin_phase_error t
   have habs : 0 ≤ |t| := abs_nonneg _

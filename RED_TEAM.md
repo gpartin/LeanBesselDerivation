@@ -25,7 +25,9 @@ site and every tick in the declared window.
    native center travel, and a finite-aperture central-field window. No
    theorem yet rewrites this spectrum's torus integral as a uniform angular
    integral with a controlled radial and axial error. Its radial support is
-   only a necessary condition; a J0 claim remains blocked.
+   only a necessary condition. `AngularMismatch.lean` narrows the coordinate
+   radius discrepancy to an explicit fourth-order bound, but does not
+   control the angular integration measure. A J0 claim remains blocked.
 4. The result is on the free transverse tangent imported from Ehrenfest.
    It does not certify a nonlinear coupled Ψ–χ beam, Maxwell polarization,
    optical propagation, a detector, or an electron.

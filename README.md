@@ -49,6 +49,10 @@ proof is adapted from published Apache-2.0 work credited in its header and
 `THIRD_PARTY_NOTICES.md`. These results do not yet identify the C19 ring's
 Fourier profile with `J₀`.
 
+`AngularMismatch.lean` bounds the radial sine-to-Fourier-chart discrepancy
+on this exact spectrum by `(2/3) * (1/25)^4` in squared momentum. The angular
+measure comparison is still open.
+
 For a window ending at tick `N`, the field-amplitude error is at most
 
 `N [3 dt r velocityBudget(dt,r) + dt (6/19) (radialWidth + axialWidth^2)] spectralMass(F)`.
