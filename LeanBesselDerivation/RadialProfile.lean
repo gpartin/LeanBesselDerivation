@@ -42,6 +42,36 @@ private theorem prepared_radial_density_nonneg_ae :
     (mul_nonneg (Real.smoothTransition.nonneg _)
       (Real.smoothTransition.nonneg _))
 
+/-- The finite-width profile coefficient is genuinely nonzero. The radius
+`1/30` lies strictly inside both declared smooth radial gates. -/
+theorem prepared_radial_mass_pos : 0 < preparedRadialMass := by
+  have hpoint : preparedRadialDensity (1/30 : ℝ) ≠ 0 := by
+    have hi : 0 < (((1/30 : ℝ)^2-(1/32 : ℝ)^2) /
+        ((1/8 : ℝ)^2-(1/32 : ℝ)^2)) := by norm_num
+    have ho : 0 < (((9/256 : ℝ)^2-(1/30 : ℝ)^2) /
+        (9/256 : ℝ)^2) := by norm_num
+    have hgi : Real.smoothTransition
+        (((1/30 : ℝ)^2-(1/32 : ℝ)^2) /
+          ((1/8 : ℝ)^2-(1/32 : ℝ)^2)) ≠ 0 := by
+      intro hz
+      exact (not_le_of_gt hi) (Real.smoothTransition.zero_iff_nonpos.mp hz)
+    have hgo : Real.smoothTransition
+        (((9/256 : ℝ)^2-(1/30 : ℝ)^2) /
+          (9/256 : ℝ)^2) ≠ 0 := by
+      intro hz
+      exact (not_le_of_gt ho) (Real.smoothTransition.zero_iff_nonpos.mp hz)
+    exact mul_ne_zero (by norm_num) (mul_ne_zero hgi hgo)
+  have hmeasure : 0 < volume
+      (Function.support preparedRadialDensity ∩ Set.Ioi (0 : ℝ)) := by
+    have hopen : IsOpen
+        (Function.support preparedRadialDensity ∩ Set.Ioi (0 : ℝ)) :=
+      (prepared_radial_density_continuous.isOpen_support).inter isOpen_Ioi
+    apply IsOpen.measure_pos volume hopen
+    exact ⟨1/30, hpoint, by norm_num⟩
+  exact (setIntegral_pos_iff_support_of_nonneg_ae
+    prepared_radial_density_nonneg_ae
+    prepared_radial_density_integrable).2 hmeasure
+
 private theorem prepared_radial_bessel_integrable (m n : ℝ) :
     Integrable (fun r : ℝ =>
       preparedRadialDensity r •

@@ -76,6 +76,8 @@ In compact notation, it bounds
 `‖A‖ (E_chart M_chart + (2π R/512) M_radial)`, where `R` is the
 transverse site distance and both masses integrate the declared smooth
 taper. The estimate applies at every site, with error increasing in `R`.
+`prepared_radial_mass_pos` proves the finite-width profile coefficient is
+strictly positive, so the radial comparison is not vacuous.
 
 For a window ending at tick `N`, the field-amplitude error is at most
 

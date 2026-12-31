@@ -246,7 +246,8 @@ axial factor times that sine-plane integral. `SineWeightFacts.lean` through
 polar, all-direction angular and finite-width steps. The final theorem
 `prepared_native_ring_J0_profile` passed the guarded direct Lean check
 against the exact 4.37.0 owner pins. No ideal ring replaces the prepared
-spectrum. A full Windows Lake build aborted with a scheduler stack overflow
-before reporting a theorem error; direct root compilation and the declaration
-audit are being run separately. The full owner build and LeanPool precheck
-remain release gates.
+spectrum. `prepared_radial_mass_pos` proves its radial coefficient is
+strictly positive. A full Windows Lake build aborted with a scheduler stack
+overflow before reporting a theorem error. Direct root compilation and the
+all-declaration standard-axiom audit passed across all 33 modules. Hosted
+owner CI and the LeanPool precheck remain release gates.

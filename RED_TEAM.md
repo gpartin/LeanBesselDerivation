@@ -24,7 +24,8 @@ site and every tick in the declared window.
    factors and smooth finite-width taper. The explicit error has a chart
    term and a `1/512` radial halfwidth term. The bound grows with transverse
    site distance; it does not establish a small relative error at every
-   site. It is for the uncut initial packet, not a later-time invariant
+   site. `prepared_radial_mass_pos` proves its radial coefficient is positive.
+   It is for the uncut initial packet, not a later-time invariant
    beam. The external Apache-2.0 `J₀` integral proof remains attributed in
    `J0Angular.lean` and `THIRD_PARTY_NOTICES.md`.
 4. The result is on the free transverse tangent imported from Ehrenfest.
