@@ -177,14 +177,12 @@ theorem wide_sine_chart_double_integral (g : ℝ → ℝ → ℂ)
   exact wide_sine_chart_interval_integral
     (fun θ => ∫ φ in -(2*Real.pi/25)..(2*Real.pi/25), g θ φ) hcol
 
-set_option maxHeartbeats 1000000 in
 private theorem prepared_angle_integrand_continuous
     (site : Stage1Native.SharedAction.CubicSite) :
     Continuous (fun p : ℝ × ℝ => preparedAngleIntegrand site p.1 p.2) := by
   unfold preparedAngleIntegrand C19Airy.phase
   fun_prop (disch := norm_num)
 
-set_option maxHeartbeats 1000000 in
 /-- The two hypotheses of the wide sine change of variables hold for the
 actual smooth prepared angular integrand. -/
 theorem prepared_angle_integrand_continuity

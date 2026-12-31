@@ -85,7 +85,6 @@ private theorem axialGateSlope_continuous (cut : ℝ) :
   exact (hdc.comp ((hi.sub continuous_const).div_const cut)).mul
     (hdz.div_const cut)
 
-set_option maxHeartbeats 1000000 in
 private theorem axialGate_real_along (cut : ℝ) (x : Torus) (t : ℝ) :
     HasDerivAt (fun u => axialGate cut (axisShift 2 u x))
       (axialGateSlope cut (axisShift 2 t x)) t := by
