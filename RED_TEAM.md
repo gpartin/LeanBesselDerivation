@@ -27,7 +27,11 @@ site and every tick in the declared window.
    integral with a controlled radial and axial error. Its radial support is
    only a necessary condition. `AngularMismatch.lean` narrows the coordinate
    radius discrepancy to an explicit fourth-order bound, but does not
-   control the angular integration measure. A J0 claim remains blocked.
+   control the angular integration measure. `SineChartIntegral.lean` now
+   supplies an exact chart substitution and generic weighted integral bound,
+   and `BesselRadialBound.lean` supplies the `J₀` radial Lipschitz bound.
+   Neither has yet been applied to the full prepared torus spectrum, with
+   its axial gate and finite radial taper. A J0 claim remains blocked.
 4. The result is on the free transverse tangent imported from Ehrenfest.
    It does not certify a nonlinear coupled Ψ–χ beam, Maxwell polarization,
    optical propagation, a detector, or an electron.

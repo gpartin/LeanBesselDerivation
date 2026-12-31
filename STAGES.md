@@ -110,3 +110,10 @@ This compatibility branch carries the unchanged research proof sources from `42b
     by `(2/3) * (1/25)^4`. This does not yet transfer the torus measure to a
     uniform angular measure. The actual Fourier-to-J0 profile theorem is
     still open.
+13. **Passed for general integral tools, not yet the prepared profile:**
+    `sine_chart_double_integral` retains both sine-coordinate Jacobians;
+    `sine_chart_taper_integral_error` bounds the integrated chart and phase
+    errors for a nonnegative supported taper; `full_angle_kernel_lipschitz`
+    and `besselJZero_radial_lipschitz` control radial-width error. The actual
+    `narrowForwardRing` packet has not yet been reduced to this taper
+    integral. Thus the Bessel-profile gate and LeanPool readiness stay open.

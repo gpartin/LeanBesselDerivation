@@ -92,3 +92,39 @@ already-proved full-angle J0 identity and a radial-width estimate.
 
 The present result remains a free transverse tangent in external lattice
 coordinates. It is not a nonlinear Maxwell beam or material detector result.
+
+## Active integral bridge
+
+The current proof target is the same `narrowForwardRing (9/256)` and its
+`Ehrenfest.synthesis` Fourier integral. The closest compiled owner declarations
+are `narrowForwardRing_transverse_chart_plateau`,
+`narrowForwardRing_radial_sine_error`, and
+`fullAngleCosineExponentialKernel_eq_besselJZero` at owner commit
+`6813e8f8025dc897a6a011507082ce458ce98dcc` (C19Core pin
+`0604380407f4bf6806e378802ae226bcc0826383`). The Airy provider's
+`chart_integral` uses its pinned revision
+`4edef5aa3b5ffb196af5de85ec268ece763d0d56`. Mathlib's
+`intervalIntegral.integral_deriv_smul_comp'` and `Real.hasDerivAt_arcsin`
+supply the one-dimensional substitution needed to compare the actual torus
+measure with a radial sine-plane measure. These dependencies match the
+action, Fourier chart and field type; the missing implication is the
+two-dimensional substitution plus explicit Jacobian and phase bounds.
+Discovery through `c19.py before` was attempted on 2026-12-31 but stopped
+at a missing registered `LeanHiggsSelfCouplingDerivation` checkout; this is
+a coverage gap, not an absence result.
+
+`SineChartIntegral.lean` now proves the exact two-coordinate sine-chart
+substitution, its reciprocal-square-root Jacobian, the explicit inverse-sine
+phase error, and an integrated taper error for any nonnegative supported
+taper. `BesselRadialBound.lean` proves a Lipschitz radial-width estimate for
+the full-angle `J₀` kernel. These modules build with the shared Lean 4.37.0
+compiler and unchanged C19Core pin. They are **intermediate lemmas**: the
+generic taper has not yet been identified with the actual
+`narrowForwardRing` Fourier integral after factoring the axial spectrum.
+The required remaining sequence is: apply `C19Airy.chart_packet` to that
+ring; factor the axial gate and transverse plateau; convert the finite
+three-coordinate chart integral to an axial factor times a two-coordinate
+angle integral; apply the exact sine substitution and prove the radial
+taper is integrable and nonnegative; use polar change of variables and the
+full-angle identity; then apply the radial-width and chart-error bounds.
+No quantitative `J₀` profile theorem for the prepared ring is yet proved.

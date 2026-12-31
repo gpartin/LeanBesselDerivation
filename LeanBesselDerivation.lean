@@ -3,3 +3,5 @@ import LeanBesselDerivation.J0Local
 import LeanBesselDerivation.NarrowRing
 import LeanBesselDerivation.AngularMismatch
 import LeanBesselDerivation.J0Angular
+import LeanBesselDerivation.SineChartIntegral
+import LeanBesselDerivation.BesselRadialBound

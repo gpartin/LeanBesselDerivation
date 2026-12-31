@@ -51,7 +51,11 @@ Fourier profile with `J₀`.
 
 `AngularMismatch.lean` bounds the radial sine-to-Fourier-chart discrepancy
 on this exact spectrum by `(2/3) * (1/25)^4` in squared momentum. The angular
-measure comparison is still open.
+measure comparison is still open for the **prepared spectrum**.
+`SineChartIntegral.lean` proves the exact sine-chart Jacobian and a generic
+integrated error bound; `BesselRadialBound.lean` proves the full-angle `J₀`
+radial-width bound. The proof still needs to factor the actual axial gate,
+reduce its torus Fourier integral to the radial taper, and apply those bounds.
 
 For a window ending at tick `N`, the field-amplitude error is at most
 
