@@ -3,7 +3,7 @@ on: [push, pull_request]
 permissions:
   contents: read
 jobs:
-  proof:
+  prepare-tauceti:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
@@ -14,6 +14,63 @@ jobs:
           auto-config: false
           build: false
           use-mathlib-cache: true
+      - name: Build the exact pinned Tau Ceti Bessel module
+        run: |
+          set -euo pipefail
+          test "$(git -C .lake/packages/TauCeti rev-parse HEAD)" = 8da081f38942c3b2b4930ac863f772106d6ef9d8
+          lake --quiet --log-level=error --fail-fast build TauCeti.Analysis.SpecialFunctions.Bessel.J.Basic
+          test -f .lake/packages/TauCeti/.lake/build/lib/lean/TauCeti/Analysis/SpecialFunctions/Bessel/J/Basic.olean
+          git diff --exit-code -- lean-toolchain lakefile.toml lake-manifest.json
+          {
+            sha256sum lean-toolchain lakefile.toml lake-manifest.json
+            lean --version
+            uname -sm
+            git -C .lake/packages/TauCeti rev-parse HEAD
+            git -C .lake/packages/mathlib rev-parse HEAD
+          } > .lake/packages/TauCeti/.lake/build/.bessel-closure-receipt
+        env:
+          LEAN_NUM_THREADS: "1"
+          LEAN_STACK_SIZE_KB: "2097152"
+      # Same-run, exact-source artifact only. No cross-branch cache, no
+      # restore-key fallback, and no duplicated Mathlib build artifacts.
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: tauceti-bessel-${{ github.sha }}-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json', 'lakefile.toml') }}-${{ github.run_attempt }}
+          path: .lake/packages/TauCeti/.lake/build/
+          if-no-files-found: error
+          include-hidden-files: true
+          retention-days: 1
+          compression-level: 1
+  proof:
+    needs: prepare-tauceti
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: leanprover/lean-action@841eaf6e2f0625d0822542fb7d8c2ebde453927c
+        with:
+          auto-config: false
+          build: false
+          use-mathlib-cache: true
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: tauceti-bessel-${{ github.sha }}-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json', 'lakefile.toml') }}-${{ github.run_attempt }}
+          path: .lake/packages/TauCeti/.lake/build/
+      - name: Verify exact prepared dependency identity
+        run: |
+          set -euo pipefail
+          {
+            sha256sum lean-toolchain lakefile.toml lake-manifest.json
+            lean --version
+            uname -sm
+            git -C .lake/packages/TauCeti rev-parse HEAD
+            git -C .lake/packages/mathlib rev-parse HEAD
+          } > "$RUNNER_TEMP/bessel-closure-receipt"
+          cmp "$RUNNER_TEMP/bessel-closure-receipt" .lake/packages/TauCeti/.lake/build/.bessel-closure-receipt
+          test -f .lake/packages/TauCeti/.lake/build/lib/lean/TauCeti/Analysis/SpecialFunctions/Bessel/J/Basic.olean
+      # The protected proof job still builds the entire root (Lake validates
+      # dependency artifacts) and independently audits every owner declaration.
       - run: python3 verify.py
         env:
           LEAN_NUM_THREADS: "1"
