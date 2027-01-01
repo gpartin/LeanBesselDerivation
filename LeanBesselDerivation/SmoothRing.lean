@@ -12,7 +12,7 @@ open Ehrenfest C19Airy UnitAddTorus MeasureTheory
 /-- Select the canonical representative of each torus point in the centered
 Brillouin chart. This is a readout, not a new lattice state. -/
 noncomputable def centeredLift (x : Torus) : Fin 3 → ℝ :=
-  ((UnitAddTorus.measurableEquivPiIoc (fun _ : Fin 3 => -(1/2 : ℝ))) x).1
+  ((UnitAddTorus.measurableEquivPiIoc (fun _ : Fin 3 => -(1/2 : ℝ))) x).val
 
 theorem centeredLift_represents (x : Torus) :
     toTorus (centeredLift x) = x := by
@@ -26,7 +26,7 @@ theorem centeredLift_represents (x : Torus) :
 theorem centeredLift_bound (x : Torus) (a : Fin 3) :
     |radians (centeredLift x) a| ≤ Real.pi := by
   have h := ((UnitAddTorus.measurableEquivPiIoc
-    (fun _ : Fin 3 => -(1/2 : ℝ))) x).2 a
+    (fun _ : Fin 3 => -(1/2 : ℝ))) x).property a
   change centeredLift x a ∈ Set.Ioc (-(1/2 : ℝ)) (-(1/2 : ℝ) + 1) at h
   have hp := Real.pi_pos
   unfold radians

@@ -1,5 +1,5 @@
 import LeanBesselDerivation.IdealSinePolar
-import LeanBesselDerivation.J0Angular
+import LeanBesselDerivation.J0AngularTauCeti
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.Periodic
 
 namespace C19Bessel
@@ -66,7 +66,7 @@ theorem full_angle_direction_eq_cosine (r m n : ℝ) :
           (a := (0 : ℝ)) (b := 2*Real.pi) f (-Complex.arg z))
     _ = ∫ θ in (0 : ℝ)..(2*Real.pi), f θ := by
       convert hperiod.intervalIntegral_add_eq (-Complex.arg z) 0 using 1 <;>
-        ring
+        ring_nf
     _ = fullAngleCosineExponentialKernel (r*‖z‖) := by
       unfold fullAngleCosineExponentialKernel f C19Airy.phase
       rfl
@@ -78,7 +78,7 @@ theorem full_angle_direction_eq_besselJZero (r m n : ℝ) :
       ((2*Real.pi : ℝ) : ℂ) *
         Complex.besselJ 0 ((r*‖(⟨m,n⟩ : ℂ)‖ : ℝ) : ℂ) := by
   rw [full_angle_direction_eq_cosine]
-  exact fullAngleCosineExponentialKernel_eq_besselJZero _
+  exact fullAngleCosineExponentialKernel_eq_besselJZero_viaTauCeti _
 
 /-- The interval used by the native polar chart has the same full-angle
 value as the zero-based interval. -/
@@ -99,7 +99,7 @@ theorem polar_angle_direction_eq_besselJZero (r m n : ℝ) :
     (∫ θ in -Real.pi..Real.pi, f θ) =
         ∫ θ in (0 : ℝ)..2*Real.pi, f θ := by
       convert hper.intervalIntegral_add_eq (-Real.pi) 0 using 1 <;>
-        ring
+        ring_nf
     _ = _ := full_angle_direction_eq_besselJZero r m n
 
 end C19Bessel

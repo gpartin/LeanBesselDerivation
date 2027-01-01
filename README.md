@@ -36,9 +36,9 @@ annular witness still requires a one-sided axial spectral band.
 axial selector. Lean proves its axial spectral sign, a positive native axial
 group-velocity lower bound, and the same finite-aperture profile window.
 `forwardRing_axis_smooth` and `forwardRing_center_distance` now prove that the
-uncut forward ring's intensity center advances at least `n * dt / 100` over
+uncut forward ring's intensity center advances at least `n * dt / 100` under the stated `StableStep dt` condition over
 `n` native ticks; `forwardRing_strict_travel` gives a strict advance for every
-positive tick. The finite-aperture theorem controls the central field value,
+positive tick under `StableStep dt`. The finite-aperture theorem controls the central field value,
 not the cut packet's center.
 
 `NarrowRing.lean` narrows that same forward ring and proves a nonzero spectrum,
@@ -46,7 +46,10 @@ explicit shell support, uncut axial center travel, and the central finite
 aperture window. `J0Local.lean` proves the standard `J₀` origin derivatives;
 `J0Angular.lean` proves its exact full-angle integral identity. The latter
 proof is adapted from published Apache-2.0 work credited in its header and
-`THIRD_PARTY_NOTICES.md`. `prepared_native_ring_J0_profile` now connects the
+`THIRD_PARTY_NOTICES.md`. The owner also keeps that independently checked
+longer proof while the native profile uses the order-zero specialization of
+the pinned Tau Ceti integral in `J0AngularTauCeti.lean`, as in the accepted
+LeanPool port. `prepared_native_ring_J0_profile` now connects the
 initial prepared C19 ring to `J₀` with explicit chart and width errors.
 
 `AngularMismatch.lean` bounds the radial sine-to-Fourier-chart discrepancy
@@ -101,3 +104,7 @@ shape. `central_aperture_transverse_ring_window` is the combined theorem.
 See [STAGES.md](STAGES.md) and [RED_TEAM.md](RED_TEAM.md) for the proof boundary.
 Run `python -X utf8 verify.py` for the complete owner build and declaration
 axiom audit. Dependency revisions are pinned in `lakefile.toml`.
+
+## LeanPool acceptance
+
+[LeanPool PR #1808](https://github.com/LeanPool/lean-pool/pull/1808) merged January 1, 2027 UTC at [fbf01ce](https://github.com/LeanPool/lean-pool/commit/fbf01ce066ec3b7e3ff0f309e87827883aacaa0e). See [accepted source and owner parity](LEANPOOL_ACCEPTANCE.md) for exact scope and provenance.

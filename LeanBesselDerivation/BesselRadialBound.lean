@@ -1,5 +1,5 @@
 import LeanBesselDerivation.SineChartIntegral
-import LeanBesselDerivation.J0Angular
+import LeanBesselDerivation.J0AngularTauCeti
 
 namespace C19Bessel
 
@@ -49,8 +49,8 @@ theorem besselJZero_radial_lipschitz (r k R : ℝ) :
          Complex.besselJ 0 ((k*R : ℝ) : ℂ))‖ ≤
       (2 * Real.pi) * |R| * |r-k| := by
   have h := full_angle_kernel_lipschitz (r*R) (k*R)
-  rw [fullAngleCosineExponentialKernel_eq_besselJZero,
-    fullAngleCosineExponentialKernel_eq_besselJZero] at h
+  rw [fullAngleCosineExponentialKernel_eq_besselJZero_viaTauCeti,
+    fullAngleCosineExponentialKernel_eq_besselJZero_viaTauCeti] at h
   have he : ((2 * Real.pi : ℝ) : ℂ) * Complex.besselJ 0 ((r*R : ℝ) : ℂ) -
       ((2 * Real.pi : ℝ) : ℂ) * Complex.besselJ 0 ((k*R : ℝ) : ℂ) =
       ((2 * Real.pi : ℝ) : ℂ) *

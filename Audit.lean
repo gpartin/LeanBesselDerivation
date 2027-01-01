@@ -44,6 +44,7 @@ run_cmd do
 #check C19Bessel.j0_origin
 #check C19Bessel.j0_second_deriv_origin
 #check C19Bessel.fullAngleCosineExponentialKernel_eq_besselJZero
+#check C19Bessel.fullAngleCosineExponentialKernel_eq_besselJZero_viaTauCeti
 #check C19Bessel.narrowForwardRing_nonzero
 #check C19Bessel.narrowForwardRing_ring_support
 #check C19Bessel.narrowForwardRing_center_distance
@@ -67,6 +68,7 @@ run_cmd do
 #print axioms C19Bessel.forwardRing_strict_travel
 #print axioms C19Bessel.forwardRing_central_aperture_window
 #print axioms C19Bessel.fullAngleCosineExponentialKernel_eq_besselJZero
+#print axioms C19Bessel.fullAngleCosineExponentialKernel_eq_besselJZero_viaTauCeti
 #print axioms C19Bessel.narrowForwardRing_central_aperture_window
 #print axioms C19Bessel.narrowForwardRing_radial_sine_error
 #print axioms C19Bessel.prepared_native_ring_J0_profile

@@ -31,7 +31,7 @@ private def radialGate_axis_smooth (lower inner : ℝ) :
     intro u
     simp [radialGateSpectrum, radialInnerGate,
       radialSinSq_axis_invariant x u]
-  simpa only [h, ContinuousMap.zero_apply] using
+  simpa only [h, zero_apply] using
     (hasDerivAt_const t (radialGateSpectrum lower inner x))
 
 private def spectrum_mul_axis_smooth {F G : Spectrum}
@@ -85,27 +85,36 @@ private theorem axialGateSlope_continuous (cut : ℝ) :
   exact (hdc.comp ((hi.sub continuous_const).div_const cut)).mul
     (hdz.div_const cut)
 
-private theorem axialGate_real_along (cut : ℝ) (x : Torus) (t : ℝ) :
-    HasDerivAt (fun u => axialGate cut (axisShift 2 u x))
-      (axialGateSlope cut (axisShift 2 t x)) t := by
-  have hz : HasDerivAt (fun u => axisCharacter 2 (axisShift 2 u x))
+-- Split the three chain-rule steps so each elaboration has a small, explicit
+-- target in the owner library's older module layout.
+private theorem axial_character_along (x : Torus) (t : ℝ) :
+    HasDerivAt (fun u => axisCharacter 2 (axisShift 2 u x))
       (axisCharacter 2 (axisShift 2 t x) *
         (Complex.I * (2 * Real.pi : ℂ))) t := by
-    simpa [Pi.single_apply, mul_assoc] using character_along 2 2 t x
-  have hi := Complex.imCLM.hasFDerivAt.comp_hasDerivAt t hz
-  have hg : HasDerivAt
+  simpa [Pi.single_apply, mul_assoc] using character_along 2 2 t x
+
+private theorem axial_gate_argument_along (cut : ℝ) (x : Torus) (t : ℝ) :
+    HasDerivAt
       (fun u => ((axisCharacter 2 (axisShift 2 u x)).im - cut) / cut)
       ((axisCharacter 2 (axisShift 2 t x) *
         (Complex.I * (2 * Real.pi : ℂ))).im / cut) t := by
-    simpa using (hi.sub_const cut).div_const cut
-  have ht : HasDerivAt Real.smoothTransition
-      (deriv Real.smoothTransition
-        (((axisCharacter 2 (axisShift 2 t x)).im - cut) / cut))
-      (((axisCharacter 2 (axisShift 2 t x)).im - cut) / cut) :=
-    ((Real.smoothTransition.contDiff (n := 1)).differentiable
-      (by norm_num) _).hasDerivAt
+  have hi : HasDerivAt (fun u => (axisCharacter 2 (axisShift 2 u x)).im)
+      (axisCharacter 2 (axisShift 2 t x) *
+        (Complex.I * (2 * Real.pi : ℂ))).im t := by
+    exact Complex.imCLM.hasFDerivAt.comp_hasDerivAt t
+      (axial_character_along x t)
+  exact (hi.sub_const cut).div_const cut
+
+private theorem smoothTransition_hasDerivAt (y : ℝ) :
+    HasDerivAt Real.smoothTransition (deriv Real.smoothTransition y) y :=
+  ((Real.smoothTransition.contDiff (n := 1)).differentiable
+    (by norm_num) y).hasDerivAt
+
+private theorem axialGate_real_along (cut : ℝ) (x : Torus) (t : ℝ) :
+    HasDerivAt (fun u => axialGate cut (axisShift 2 u x))
+      (axialGateSlope cut (axisShift 2 t x)) t := by
   dsimp only [axialGate, axialGateSlope]
-  exact ht.comp t hg
+  exact (smoothTransition_hasDerivAt _).comp t (axial_gate_argument_along cut x t)
 
 private theorem axialGate_along (cut : ℝ) (x : Torus) (t : ℝ) :
     HasDerivAt (fun u => (axialGate cut (axisShift 2 u x) : ℂ))

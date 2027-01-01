@@ -16,13 +16,13 @@ theorem j0_origin : besselJ 0 0 = 1 := by
 /-- Its first transverse derivative vanishes at the axis. -/
 theorem j0_deriv_origin : deriv (besselJ 0) 0 = 0 := by
   have h := two_mul_deriv_besselJ_int (0 : ℤ) (0 : ℂ)
-  simp [besselJ_zero] at h
+  norm_num [besselJ_zero] at h
   exact h
 
 /-- The order-one derivative supplies the quadratic coefficient of J0. -/
 theorem j1_deriv_origin : deriv (besselJ 1) 0 = 1 / 2 := by
   have h := two_mul_deriv_besselJ_int (1 : ℤ) (0 : ℂ)
-  simp [besselJ_zero] at h
+  norm_num [besselJ_zero] at h
   linear_combination h / 2
 
 theorem j0_deriv_eq_neg_j1 (z : ℂ) :
@@ -39,10 +39,7 @@ theorem j0_second_deriv_origin : deriv (deriv (besselJ 0)) 0 = -1 / 2 := by
   have hf : deriv (besselJ 0) = fun z => -besselJ 1 z :=
     funext j0_deriv_eq_neg_j1
   rw [hf]
-  have hd : HasDerivAt (fun z : ℂ => -besselJ 1 z)
-      (-deriv (besselJ 1) 0) 0 :=
-    (analyticAt_besselJ_int (1 : ℤ) 0).differentiableAt.hasDerivAt.neg
-  rw [hd.deriv, j1_deriv_origin]
+  rw [deriv.fun_neg, j1_deriv_origin]
   ring
 
 end C19Bessel
