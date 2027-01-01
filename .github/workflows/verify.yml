@@ -70,51 +70,13 @@ jobs:
           } > "$RUNNER_TEMP/bessel-closure-receipt"
           cmp "$RUNNER_TEMP/bessel-closure-receipt" .lake/packages/TauCeti/.lake/build/.bessel-closure-receipt
           test -f .lake/packages/TauCeti/.lake/build/lib/lean/TauCeti/Analysis/SpecialFunctions/Bessel/J/Basic.olean
-      # The original long angular proof is independent of the TauCeti/native
-      # readout branch. Complete it before scheduling the full owner closure:
-      # this prevents those expensive branches from competing in one build.
-      - name: Verify legacy angular proof in isolation
-        run: |
-          set -euo pipefail
-          /usr/bin/time -v lake --no-ansi --log-level=error --fail-fast build LeanBesselDerivation.J0Angular &
-          build_pid=$!
-          while kill -0 "$build_pid" 2>/dev/null; do
-            date -u
-            free -m
-            df -h .
-            ps -eo pid,comm,rss,%cpu --sort=-rss | head -n 12 || true
-            sleep 30
-          done
-          wait "$build_pid"
-        env:
-          LEAN_NUM_THREADS: "1"
-          LEAN_STACK_SIZE_KB: "2097152"
-      # The completed resource trace showed Lake RSS rising from 1.7GiB to
-      # about 7.6GiB between AngleScaling and SineWeightFacts. Build these
-      # exact native dependency boundaries in separate processes so Lake exits
-      # and releases its graph before the rest of the root is scheduled.
-      # All artifacts remain in this same proof job, and the final root plus
-      # exact all-module declaration audit below still run without exception.
-      - name: Build native transverse dependency prefix
-        run: |
-          set -euo pipefail
-          /usr/bin/time -v lake --no-ansi --log-level=error --fail-fast build LeanBesselDerivation.AngleScaling
-          test -f .lake/build/lib/lean/LeanBesselDerivation/AngleScaling.olean
-          free -m
-        env:
-          LEAN_NUM_THREADS: "1"
-          LEAN_STACK_SIZE_KB: "2097152"
-      - name: Build native sine-weight dependency boundary
-        run: |
-          set -euo pipefail
-          /usr/bin/time -v lake --no-ansi --log-level=error --fail-fast build LeanBesselDerivation.SineWeightFacts
-          test -f .lake/build/lib/lean/LeanBesselDerivation/SineWeightFacts.olean
-          free -m
-        env:
-          LEAN_NUM_THREADS: "1"
-          LEAN_STACK_SIZE_KB: "2097152"
-      # The protected proof job still builds the entire root (Lake validates
-      # dependency artifacts) and independently audits every owner declaration.
+      - name: Check owner graph and explicit IR build command plan
+        run: python3 -m unittest test_verify
+      # The verifier now builds every exact owner module's full IR facets in
+      # dependency order in fresh Lake processes, with the actual umbrella
+      # module last. The same full standalone declaration audit follows.
+      # Lake still validates every dependency artifact and the exact module
+      # coverage check rejects any omitted production module.
       - run: |
           set -euo pipefail
           /usr/bin/time -v python3 verify.py &
