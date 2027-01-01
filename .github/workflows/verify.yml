@@ -69,9 +69,39 @@ jobs:
           } > "$RUNNER_TEMP/bessel-closure-receipt"
           cmp "$RUNNER_TEMP/bessel-closure-receipt" .lake/packages/TauCeti/.lake/build/.bessel-closure-receipt
           test -f .lake/packages/TauCeti/.lake/build/lib/lean/TauCeti/Analysis/SpecialFunctions/Bessel/J/Basic.olean
+      # The original long angular proof is independent of the TauCeti/native
+      # readout branch. Complete it before scheduling the full owner closure:
+      # this prevents those expensive branches from competing in one build.
+      - name: Verify legacy angular proof in isolation
+        run: |
+          set -euo pipefail
+          /usr/bin/time -v lake --no-ansi --log-level=error --fail-fast build LeanBesselDerivation.J0Angular &
+          build_pid=$!
+          while kill -0 "$build_pid" 2>/dev/null; do
+            date -u
+            free -m
+            df -h .
+            ps -eo pid,comm,rss,%cpu --sort=-rss | head -n 12 || true
+            sleep 30
+          done
+          wait "$build_pid"
+        env:
+          LEAN_NUM_THREADS: "1"
+          LEAN_STACK_SIZE_KB: "2097152"
       # The protected proof job still builds the entire root (Lake validates
       # dependency artifacts) and independently audits every owner declaration.
-      - run: python3 verify.py
+      - run: |
+          set -euo pipefail
+          /usr/bin/time -v python3 verify.py &
+          verify_pid=$!
+          while kill -0 "$verify_pid" 2>/dev/null; do
+            date -u
+            free -m
+            df -h .
+            ps -eo pid,comm,rss,%cpu --sort=-rss | head -n 12 || true
+            sleep 30
+          done
+          wait "$verify_pid"
         env:
           LEAN_NUM_THREADS: "1"
           LEAN_STACK_SIZE_KB: "2097152"

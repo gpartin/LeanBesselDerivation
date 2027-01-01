@@ -12,9 +12,9 @@ def main() -> None:
         ".".join(source.relative_to(root).with_suffix("").parts)
         for source in (root / package).rglob("*.lean")
     }
-    # Limit the build log to actionable errors. Repeated legacy-import warnings
-    # can otherwise overwhelm hosted CI while Lake builds the dependency graph.
-    lake = ["lake", "--quiet", "--log-level=error", "--fail-fast", *sys.argv[1:]]
+    # Preserve per-target build progress and actionable errors without the
+    # legacy-import warning flood; this also identifies a resource-heavy file.
+    lake = ["lake", "--no-ansi", "--log-level=error", "--fail-fast", *sys.argv[1:]]
     # The root imports every production module. A single root target builds
     # the full closure once instead of asking Lake to traverse it for each
     # of the individual files. The unchanged exact module-coverage audit
