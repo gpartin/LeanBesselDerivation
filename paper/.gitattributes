@@ -1,0 +1,4 @@
+# Preserve byte-identical published archive files.
+*.pdf -text
+*.png -text
+*.tex -text !eol whitespace=cr-at-eol,-blank-at-eof

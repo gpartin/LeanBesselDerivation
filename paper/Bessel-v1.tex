@@ -1,0 +1,172 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,array,xcolor,graphicx,hyperref}
+\definecolor{labblue}{HTML}{214761}
+\definecolor{labteal}{HTML}{2D6F73}
+\hypersetup{colorlinks=true,linkcolor=labblue,citecolor=labteal,urlcolor=labteal}
+\setlength{\emergencystretch}{4em}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\hypersetup{pdftitle={A Finite-Width Bessel Profile from a Reciprocal Cubic Lattice},pdfauthor={Greg D. Partin}}
+\title{\textbf{A Finite-Width Bessel Profile from a Reciprocal Cubic Lattice}\\[4pt]\large Initial transverse \(J_0\) approximation and forward center travel in Lean 4}
+\author{Greg D. Partin\\Emergent Physics Lab, Los Angeles, California, USA\\
+\href{https://orcid.org/0009-0004-0327-6528}{ORCID 0009-0004-0327-6528}}
+\date{January 1, 2027}
+\begin{document}
+\maketitle
+\begin{center}\color{labteal}\fbox{\textbf{PREPRINT --- LeanPool verified; physical validation open}}\end{center}
+\begin{abstract}
+A specified smooth, nonzero, forward annular spectrum in the free transverse sector of a reciprocal cubic-lattice action has an initial transverse order-zero Bessel profile with explicit finite-width and coordinate-chart errors. The proof begins with the literal prepared native packet and retains its axial factor, radial taper and chart normalization. It specializes the independent pinned Tau Ceti full-angle complex Bessel identity at order zero, and bounds the replacement of the finite radial interval by its midpoint. The radial coefficient is strictly positive. A separate native intensity-center estimate gives positive axial travel under a stable positive time step and a positive tick index. The result is an initial-profile estimate, not a proof of later profile persistence, arbitrary nonlinear propagation, or the realization of a physical Maxwell beam. The exact LeanPool port was merged as PR 1808; verification of this accepted port is distinct from the unsuccessful legacy owner-repository proof workflow at the pinned source revision.
+\end{abstract}
+\noindent\textbf{Keywords:} Bessel function; finite-width annulus; native lattice wave packet; Fourier synthesis; rigorous error bound; Lean 4.
+\section{Native model and scope}
+The common model has two complex three-component fields \(\Psi_i,\chi_i\) at lattice sites \(i\in\Z^3\). Its spatial differences use six face-neighbor offsets of weight 2 and twelve edge-neighbor offsets of weight 1. With \(D\) the set of these 18 nonzero offsets, write
+\begin{align*}
+(\mathcal Lf)_i&=\sum_{v\in D} w_v(f_i-f_{i+v}),&
+\rho_{\Psi,i}&=\norm{\Psi_i}^{2},\qquad \rho_{\chi,i}=\norm{\chi_i}^{2},\\
+W_i&=\chi_i\times\Psi_i,&G_i&=(\mathcal L W)_i,\quad H_i=(\mathcal L\chi)_i.
+\end{align*}
+In native units with reference substrate magnitude 19 and equal kinetic weights, the action-derived accelerations are
+\begin{align*}
+A_{\Psi,i}&=-(\rho_{\Psi,i}+\rho_{\chi,i})\Psi_i
+ -\frac{2}{19^2}G_i\times\overline{\chi_i},\\
+A_{\chi,i}&=-\left[\rho_{\Psi,i}+\frac{3(\rho_{\chi,i}-361)^5}{19^8}\right]\chi_i
+ -\frac{2}{19^2}\overline{\Psi_i}\times G_i-2H_i .
+\end{align*}
+Both fields follow the centered update \(q_{n+2}=2q_{n+1}-q_n+h^2A(q_{n+1})\). The derivation uses the free transverse centered recurrence and Fourier packet readouts already developed in the shared action, Ehrenfest and Airy formalizations. It introduces a \emph{prepared spectrum}, not a new dynamical equation or a modification of the action. All subsequent mathematical claims concern this specific sector and preparation.
+\section{Prepare a genuine finite-width ring}
+Let \(u=(u_1,u_2,u_3)\) be a representative of the native Fourier torus, and \(\theta_j=2\pi u_j\). The two transverse sine coordinates are \(p_j=\sin\theta_j\) for \(j=1,2\). Write \(s=p_1^2+p_2^2\). The accepted \code{narrowForwardRing} is a product of the central smooth chart aperture, a radial taper and a forward axial gate. In the transverse sine plane its real radial weight is
+\begin{align*}
+w(s)&=\sigma\left(\frac{s-(1/32)^2}{(1/8)^2-(1/32)^2}\right)
+      \sigma\left(\frac{(9/256)^2-s}{(9/256)^2}\right),
+\end{align*}
+where \(\sigma\) is the smooth transition function used in the source. The axial factor retains the chart aperture and gate
+\(\sigma((\sin\theta_3-1/10)/(1/10))\), selecting forward occupied modes. Every nonzero radial weight has transverse sine radius \(r=\sqrt{s}\) satisfying
+\[
+ \frac1{32}<r<\frac9{256},\qquad
+ \left|r-\frac{17}{512}\right|\le\frac1{512}.
+\]
+The constructed spectrum is nonzero at an explicit native Fourier point; its taper is not replaced by a delta ring. Define
+\[
+ M=\int_0^\infty r\,w(r^2)\,dr.
+\]
+The theorem \code{prepared\_radial\_mass\_pos} establishes \(M>0\): the radius \(1/30\) lies strictly inside both radial gates, so continuity and nonnegativity yield strictly positive integral mass. The axial factor may depend on the observed site; positivity of \(M\) does not assert that every complex field amplitude is nonzero.
+\section{Independent angular kernel and chart transfer}
+For a cubic site \(x=(x_1,x_2,x_3)\), set \(R=\sqrt{x_1^2+x_2^2}\). The ordinary order-zero Bessel integral representation is
+\[
+ \int_0^{2\pi}\exp(\ii z\cos\phi)\,d\phi=2\pi J_0(z).
+\]
+The accepted proof specializes the pinned independent Tau Ceti theorem
+\code{Complex.integral\_\allowbreak zero\_\allowbreak two\_\allowbreak pi\_\allowbreak exp\_\allowbreak I\_\allowbreak mul\_\allowbreak cos\_\allowbreak mul\_\allowbreak exp}
+at real argument and integer order zero \cite{tau,dlmf}. The Bessel identity itself is known mathematics, not the discovery claimed here.
+
+The native packet is first represented by the normalized three-coordinate Brillouin chart. The exact initial factorization in the sine plane is
+\[
+ (2\pi)^2 P_h(0,x)=A(x_3)\,I_{\rm sine}(x_1,x_2).
+\]
+Here \(P_h(n,x)\) denotes the actual \code{packetAt} with the declared narrow ring and native step \(h\). \(A=\int_{(-1/2,1/2]} \mathrm{preparedAxialFactor}(x,z)\,dz\) retains the literal axial factor, and \(I_{\rm sine}\) is the transverse integral after the exact sine change of variables. In particular the two \(2\pi\) factors are the source's normalization, not a choice of a fitted amplitude. At \(n=0\) no temporal evolution factor remains, which explains why the initial inequality below needs no stability premise on \(h\).
+
+The inverse-sine phase and Jacobian are compared with the ideal sine-plane kernel, not silently substituted. Define the source's chart mass
+\[
+ M_{\rm chart}=\int_{\rm sineChartSquare}
+          \mathrm{preparedSinePlaneWeight}(p)\,dp_1\,dp_2 ,
+\]
+and the explicit chart error
+\[
+ E_{\rm chart}=
+ \left(\frac{625}{624}\right)^2 (|x_1|+|x_2|)
+             \frac{(2/25)^3}{6}
+ +\left[\left(\frac{625}{624}\right)^2-1\right].
+\]
+The theorem \code{prepared\_sine\_chart\_error} bounds the difference of the actual sine-plane integral and the ideal one by \(E_{\rm chart}M_{\rm chart}\).
+
+By polar coordinates, the ideal integral has the exact radial representation
+\[
+ I_{\rm ideal}(x_1,x_2)=\int_0^\infty
+       2\pi r\,w(r^2)J_0(rR)\,dr.
+\]
+The proof does not assume the native integral itself is radially symmetric; the chart error controls this comparison. The independent angular identity and the radial Lipschitz estimate bound the finite-width replacement by the midpoint:
+\[
+ \left|I_{\rm ideal}-2\pi M J_0\left(\frac{17}{512}R\right)\right|
+ \le E_{\rm width}M,\qquad
+ E_{\rm width}=2\pi R\,\frac1{512}.
+\]
+This follows by applying the bound on the radius of each occupied slice and integrating the nonnegative radial density.
+\begin{figure}[htbp]
+ \centering
+ \includegraphics[width=.94\linewidth]{Bessel-illustration.png}
+ \caption{The left panel depicts the exact radial support interval in the sine chart (not the taper's amplitude). The right plots the known ideal \(J_0\) reference kernel, not measured or simulated native wave data. The finite-width and coordinate-chart errors are required to compare this reference with the actual prepared packet.}
+\end{figure}
+\section{Certified initial profile and separate axial travel}
+Combining the chart and finite-width estimates by the triangle inequality and retaining the axial factor gives the accepted main result:
+\begin{equation}
+\boxed{\begin{aligned}
+ &\left|(2\pi)^2P_h(0,x)-A(x_3)\,M\,2\pi J_0\left(\frac{17R}{512}\right)\right|\\
+ &\hspace{2em}\le |A(x_3)|\left(E_{\rm chart}M_{\rm chart}+E_{\rm width}M\right).
+\end{aligned}}\label{eq:profile}
+\end{equation}
+This is the theorem \code{prepared\_native\_ring\_J0\_profile}, valid for every real \(h\) and cubic site at the initial native tick. The two terms quantify different sources of error: the coordinate-chart comparison and the nonzero annular width. The estimate may be loose at large transverse displacement; it is not a uniform relative-error or exact Bessel-shape statement.
+
+The free centered recurrence supports a separate transport calculation for the same narrow forward spectrum. Let \(\mathcal E^2(k)\) be the actual native squared modal energy on the Fourier torus. The source's stability hypothesis is
+\[
+ \operatorname{StableStep}(h):\qquad
+     0<h,\quad h^2\mathcal E^2(k)<4\quad\text{for every torus mode }k .
+\]
+For this prepared spectrum the group-velocity component along the third coordinate is at least \(1/100\) on occupied modes. Its normalized intensity-center displacement satisfies
+\[
+ C_3(n)-C_3(0)\ge nh/100.
+\]
+Thus \(C_3(n)>C_3(0)\) for \(\operatorname{StableStep}(h)\) and a positive natural tick \(n\). The theorem \code{narrowForwardRing\_strict\_travel} is about a center readout, not the later transverse shape. In particular Eq.~\eqref{eq:profile} does not hold at arbitrary ticks by merely combining it with the center-travel result.
+\section{Formal source, credit and reproducibility}
+The accepted record \href{https://github.com/LeanPool/lean-pool/pull/1808}{LeanPool PR 1808} was merged at the exact source revision
+\href{https://github.com/LeanPool/lean-pool/tree/fbf01ce066ec3b7e3ff0f309e87827883aacaa0e/LeanPool/C19Bessel}{\code{fbf01ce066ec3b7e3ff0f309e87827883aacaa0e}}. The exact
+\href{https://github.com/LeanPool/lean-pool/blob/fbf01ce066ec3b7e3ff0f309e87827883aacaa0e/LeanPool/projects/cubic-lattice-bessel-profile.yaml}{verified card}
+registers the initial inequality and positive radial mass. The port uses Lean 4.37.0, Mathlib \code{b19a33db} and Tau Ceti \code{8da081f3}. The accepted proof uses the shared Airy and Ehrenfest modules at their actual types. Its PR records a strict local precheck with 9,203 build jobs, challenge verification, declaration lint and repository quality/style verification. The merged source is the authoritative accepted mathematical artifact.
+
+\begin{center}
+\small
+\begin{tabular}{@{}p{.41\linewidth}p{.51\linewidth}@{}}
+\toprule
+\textbf{Accepted source file} & \textbf{Role in the argument}\\
+\midrule
+\href{https://github.com/LeanPool/lean-pool/blob/fbf01ce066ec3b7e3ff0f309e87827883aacaa0e/LeanPool/C19Bessel/PreparedRingChart.lean}{PreparedRingChart.lean},
+\href{https://github.com/LeanPool/lean-pool/blob/fbf01ce066ec3b7e3ff0f309e87827883aacaa0e/LeanPool/C19Bessel/AngleScaling.lean}{AngleScaling.lean}
+& Exact native packet chart and initial factorization.\\
+\href{https://github.com/LeanPool/lean-pool/blob/fbf01ce066ec3b7e3ff0f309e87827883aacaa0e/LeanPool/C19Bessel/J0Angular.lean}{J0Angular.lean},
+\href{https://github.com/LeanPool/lean-pool/blob/fbf01ce066ec3b7e3ff0f309e87827883aacaa0e/LeanPool/C19Bessel/PolarProfile.lean}{PolarProfile.lean}
+& Independent angular identity and radial reference integral.\\
+\href{https://github.com/LeanPool/lean-pool/blob/fbf01ce066ec3b7e3ff0f309e87827883aacaa0e/LeanPool/C19Bessel/SineProduct.lean}{SineProduct.lean},
+\href{https://github.com/LeanPool/lean-pool/blob/fbf01ce066ec3b7e3ff0f309e87827883aacaa0e/LeanPool/C19Bessel/RadialProfile.lean}{RadialProfile.lean}
+& Chart error, finite width and positive radial mass.\\
+\href{https://github.com/LeanPool/lean-pool/blob/fbf01ce066ec3b7e3ff0f309e87827883aacaa0e/LeanPool/C19Bessel/PreparedJ0Profile.lean}{PreparedJ0Profile.lean}
+& Exact main theorem Eq.~\eqref{eq:profile}.\\
+\href{https://github.com/LeanPool/lean-pool/blob/fbf01ce066ec3b7e3ff0f309e87827883aacaa0e/LeanPool/C19Bessel/NarrowRing.lean#L261-L277}{NarrowRing.lean, lines 261--277}
+& Native axial center distance and strict positive travel.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The reviewed owner source is \href{https://github.com/gpartin/LeanBesselDerivation/tree/a77e4f92eca3e7e9e5972b2df236b1b31beca8f3}{\code{a77e4f92eca3e7e9e5972b2df236b1b31beca8f3}}. The separate hosted owner checks at that revision \href{https://github.com/gpartin/LeanBesselDerivation/actions/runs/53049866432}{53049866432} and \href{https://github.com/gpartin/LeanBesselDerivation/actions/runs/53049862109}{53049862109} did not pass because of a heartbeat limit in the legacy layout. The corresponding LeanPool modules passed the strict checks without the forbidden heartbeat setting. No successful owner verification at that exact source revision is claimed.
+
+The original owner angular-proof implementation adapts substantial Apache-2.0 material from Eugene Joseph M. Ragasa's ProjectKoios \cite{koios}, which credits naok1's LeanCondensedMatter angular result \cite{condensed}. The shorter accepted port uses the independent pinned Tau Ceti theorem \cite{tau}, retaining the historical source acknowledgements. The original owner source is MIT except for the noted Apache-licensed adaptation, and the LeanPool port carries its Apache-2.0 release headers and preserved owner MIT notice. This paper reports the prepared native packet comparison and does not claim originality for the classical integral representation.
+\clearpage
+\section*{Limitations and declarations}
+This formal result is not an identification of the native free mode as a laboratory Maxwell field. It proves neither diffraction-free propagation nor persistence of the transverse profile, arbitrary interacting nonlinear evolution, or physical calibration. LeanPool acceptance is mathematical formalization, not journal peer review or empirical validation.
+
+AI assistance: ChatGPT and Codex assisted with drafting and formalization. This manuscript and original illustration are licensed CC BY-NC-ND 4.0; the cited software retains its existing licenses.
+
+\begin{thebibliography}{9}
+\bibitem{dlmf} NIST Digital Library of Mathematical Functions, Chapter 10, \S 10.9: \href{https://dlmf.nist.gov/10.9}{Bessel integral representations}.
+\bibitem{tau} The Tau Ceti contributors, \href{https://github.com/TauCetiProject/TauCeti/blob/8da081f38942c3b2b4930ac863f772106d6ef9d8/TauCeti/Analysis/SpecialFunctions/Bessel/J/Basic.lean#L187}{Full-angle complex Bessel integral}, exact pinned revision 8da081f3, 2026. Apache-2.0.
+\bibitem{koios} Eugene Joseph M. Ragasa, ProjectKoios, \href{https://github.com/eragasa/projectkoios-formal/blob/207ec22c82b8d550a66fc272617f1487dc418bf3/ProjectKoios/BandGauge/SpecialFunctions/BesselJZeroIntegral.lean}{BesselJZeroIntegral}, revision 207ec22, 2026. Apache-2.0.
+\bibitem{condensed} naok1, LeanCondensedMatter, \href{https://github.com/naoki-cpp/LeanCondensedMatter/blob/47d64b9d2e85522dbbef295bf0ce3d2a1d0afe87/LeanCondensedMatter/Transport/Analysis/PolarFourier.lean}{PolarFourier angular kernel}, revision 47d64b9d, as credited in ProjectKoios.
+\bibitem{native} G. D. Partin, \href{https://github.com/gpartin/LeanBesselDerivation/tree/a77e4f92eca3e7e9e5972b2df236b1b31beca8f3}{Original pinned owner source}, and \href{https://github.com/LeanPool/lean-pool/tree/fbf01ce066ec3b7e3ff0f309e87827883aacaa0e/LeanPool/C19Bessel}{accepted LeanPool proof}, 2026.
+\end{thebibliography}
+\end{document}
+

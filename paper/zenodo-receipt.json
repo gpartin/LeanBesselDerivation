@@ -1,0 +1,16 @@
+{
+  "id": 25883891,
+  "doi": "10.5281/zenodo.25883891",
+  "title": "A Finite-Width Bessel Profile from a Reciprocal Cubic Lattice: Initial transverse J0 approximation and forward center travel in Lean 4",
+  "repo": "LeanBesselDerivation",
+  "files": {
+    "Bessel-v1.pdf": "6bc049e64494db99d35cf6bc8590582f",
+    "Bessel-v1.tex": "11d630c39b50294b51269773bf3e5d9e",
+    "Bessel-illustration.png": "d18bf710a9a4a1b6ee3a31dfb79d8ca2"
+  },
+  "url": "https://doi.org/10.5281/zenodo.25883891",
+  "state": "verified_public",
+  "conceptdoi": "10.5281/zenodo.25883890",
+  "license": "cc-by-nc-nd-4.0",
+  "version": "1.0"
+}
