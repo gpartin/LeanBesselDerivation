@@ -2,7 +2,17 @@
 
 [Support independent mathematical research](https://emergentphysicslab.com/sponsor)
 
-## Verified scope
+## Accepted LeanPool proof and archived preprint (newer than this main snapshot)
+
+[A Finite-Width Bessel Profile from a Reciprocal Cubic Lattice: Initial transverse J0 approximation and forward center travel in Lean 4](https://doi.org/10.5281/zenodo.25883891) (version 1.0, January 1, 2027); [stable concept DOI](https://doi.org/10.5281/zenodo.25883890) and [exact paper archive](paper/README.md).
+
+[LeanPool PR #1808](https://github.com/LeanPool/lean-pool/pull/1808) merged at the [immutable accepted source](https://github.com/LeanPool/lean-pool/tree/fbf01ce066ec3b7e3ff0f309e87827883aacaa0e/LeanPool/C19Bessel). Its [project card](https://github.com/LeanPool/lean-pool/blob/fbf01ce066ec3b7e3ff0f309e87827883aacaa0e/LeanPool/projects/cubic-lattice-bessel-profile.yaml) registers `C19Bessel.prepared_native_ring_J0_profile` and `C19Bessel.prepared_radial_mass_pos`.
+
+The accepted card registers the literal prepared narrow-forward-ring initial transverse J0 profile with explicit finite-width and chart errors, and the strictly positive radial mass. The accepted production source also establishes positive axial intensity-center travel under StableStep and a positive tick index. This is an initial-profile estimate for a prepared free transverse packet, not later shape persistence, arbitrary nonlinear propagation, measured physical light, or an empirical result. The independent classical angular identity is attributed to Tau Ceti and the historic ProjectKoios/LeanCondensedMatter source.
+
+The [reviewed owner source](https://github.com/gpartin/LeanBesselDerivation/tree/a77e4f92eca3e7e9e5972b2df236b1b31beca8f3) is newer than the legacy main proof snapshot documented below; its hosted checks did not pass. [Owner parity PR #3](https://github.com/gpartin/LeanBesselDerivation/pull/3) remains unmerged at archive preparation. This paper archive does not alter the older owner proof or establish that the newer theorem compiles on this main snapshot.
+
+## Verified scope of the older owner-main proof snapshot
 
 This is a **research-stage Bessel-like beam derivation**, not a completed
 Bessel-beam theorem. From the unchanged V3.7/C19Core free transverse tangent,
@@ -31,7 +41,7 @@ integral of the spectrum's modulus. This is a quantitative sufficient bound,
 not a measured propagation distance or a claim of indefinitely unchanged
 shape. `central_aperture_transverse_ring_window` is the combined theorem.
 
-## Open gates
+## Open gates in the older owner-main proof snapshot
 
 - Construct a specific nonzero continuous finite-energy spectrum satisfying
   the ring support condition. The new nonzero four-direction field supplies a
