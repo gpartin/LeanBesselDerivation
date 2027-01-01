@@ -44,6 +44,7 @@ jobs:
   proof:
     needs: prepare-tauceti
     runs-on: ubuntu-latest
+    timeout-minutes: 35
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
@@ -85,6 +86,30 @@ jobs:
             sleep 30
           done
           wait "$build_pid"
+        env:
+          LEAN_NUM_THREADS: "1"
+          LEAN_STACK_SIZE_KB: "2097152"
+      # The completed resource trace showed Lake RSS rising from 1.7GiB to
+      # about 7.6GiB between AngleScaling and SineWeightFacts. Build these
+      # exact native dependency boundaries in separate processes so Lake exits
+      # and releases its graph before the rest of the root is scheduled.
+      # All artifacts remain in this same proof job, and the final root plus
+      # exact all-module declaration audit below still run without exception.
+      - name: Build native transverse dependency prefix
+        run: |
+          set -euo pipefail
+          /usr/bin/time -v lake --no-ansi --log-level=error --fail-fast build LeanBesselDerivation.AngleScaling
+          test -f .lake/build/lib/lean/LeanBesselDerivation/AngleScaling.olean
+          free -m
+        env:
+          LEAN_NUM_THREADS: "1"
+          LEAN_STACK_SIZE_KB: "2097152"
+      - name: Build native sine-weight dependency boundary
+        run: |
+          set -euo pipefail
+          /usr/bin/time -v lake --no-ansi --log-level=error --fail-fast build LeanBesselDerivation.SineWeightFacts
+          test -f .lake/build/lib/lean/LeanBesselDerivation/SineWeightFacts.olean
+          free -m
         env:
           LEAN_NUM_THREADS: "1"
           LEAN_STACK_SIZE_KB: "2097152"
