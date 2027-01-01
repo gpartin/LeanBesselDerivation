@@ -13,3 +13,5 @@ The owner preserves its existing complete independently checked angular-moment p
 The submitted owner source was not yet green in hosted CI, as recorded in the LeanPool PR. This owner correction separates the axial selector derivative into small explicit chain-rule lemmas, preserving its original statement and all existing theorem APIs. No heartbeat limit is increased and no verifier gate is removed. Quiet tactic normal forms from the accepted port are applied where owner-compatible.
 
 Formal LeanPool acceptance is not journal peer review or physical experimental validation. The original owner MIT license remains; the Apache-2.0 source contributions and their original attribution are preserved in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+
+The shared full-angle kernel definition is factored into J0Kernel.lean so the native TauCeti proof need not load the complete independent angular-moment proof. The root still imports both, and the owner verifier checks exact all-module coverage and every declaration. This removes repeated Lake target traversal without removing any verification gate.

@@ -4,6 +4,7 @@ import LeanBesselDerivation.NarrowRing
 import LeanBesselDerivation.AngularMismatch
 import LeanBesselDerivation.J0Angular
 import LeanBesselDerivation.J0AngularTauCeti
+import LeanBesselDerivation.J0Kernel
 import LeanBesselDerivation.SineChartIntegral
 import LeanBesselDerivation.BesselRadialBound
 import LeanBesselDerivation.PreparedRingChart

@@ -15,6 +15,7 @@ The proof architecture in this file is adapted from the Apache-2.0-licensed theo
 -/
 module
 
+public import LeanBesselDerivation.J0Kernel
 public import Mathlib.Analysis.Calculus.ParametricIntervalIntegral
 public import Mathlib.Analysis.SpecialFunctions.Bessel
 public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
@@ -45,11 +46,6 @@ open scoped Interval
 @[expose] public section
 
 namespace C19Bessel
-
-/-- `BG-SPECIAL-DEF-001`: the full-angle exponential cosine kernel. -/
-noncomputable def fullAngleCosineExponentialKernel (z : ℝ) : ℂ :=
-  ∫ θ : ℝ in (0 : ℝ)..(2 * Real.pi),
-    Complex.exp (Complex.I * (((z * Real.cos θ : ℝ) : ℂ)))
 
 /-- `BG-SPECIAL-DEF-002`: the real cosine moment over a full revolution. -/
 noncomputable def fullAngleCosineMoment (n : ℕ) : ℝ :=

@@ -6,7 +6,7 @@ file carries an Apache-2.0 notice. See THIRD_PARTY_NOTICES.md.
 -/
 module
 
-public import LeanBesselDerivation.J0Angular
+public import LeanBesselDerivation.J0Kernel
 public import TauCeti.Analysis.SpecialFunctions.Bessel.J.Basic
 import Mathlib.Tactic
 
