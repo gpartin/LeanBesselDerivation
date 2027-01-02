@@ -32,6 +32,66 @@ This sampled beam is a separate construction: four point modes are not a
 continuous annular `Spectrum`, and its transverse profile is not certified as
 the standard Bessel function.
 
+`SmoothRing.lean` constructs a separate nonzero **continuous** spectrum with a
+positive inner transverse radius. Lean proves its support, positive spectral
+mass, exact native update, finite-tick profile bound, and central finite-aperture
+bound. This closes the earlier zero-spectrum loophole for a concrete field.
+The annulus is broad and does not by itself imply a `J₀` profile.
+
+`Longitudinal.lean` proves a conditional axial center-distance bound from
+the exact native Ehrenfest law. A concrete application to the continuous
+annular witness still requires a one-sided axial spectral band.
+
+`ForwardRing.lean` constructs a second nonzero continuous ring with a smooth
+axial selector. Lean proves its axial spectral sign, a positive native axial
+group-velocity lower bound, and the same finite-aperture profile window.
+`forwardRing_axis_smooth` and `forwardRing_center_distance` now prove that the
+uncut forward ring's intensity center advances at least `n * dt / 100` under the stated `StableStep dt` condition over
+`n` native ticks; `forwardRing_strict_travel` gives a strict advance for every
+positive tick under `StableStep dt`. The finite-aperture theorem controls the central field value,
+not the cut packet's center.
+
+`NarrowRing.lean` narrows that same forward ring and proves a nonzero spectrum,
+explicit shell support, uncut axial center travel, and the central finite
+aperture window. `J0Local.lean` proves the standard `J₀` origin derivatives;
+`J0Angular.lean` proves its exact full-angle integral identity. The latter
+proof is adapted from published Apache-2.0 work credited in its header and
+`THIRD_PARTY_NOTICES.md`. The owner also keeps that independently checked
+longer proof while the native profile uses the order-zero specialization of
+the pinned Tau Ceti integral in `J0AngularTauCeti.lean`, as in the accepted
+LeanPool port. `prepared_native_ring_J0_profile` now connects the
+initial prepared C19 ring to `J₀` with explicit chart and width errors.
+
+`AngularMismatch.lean` bounds the radial sine-to-Fourier-chart discrepancy
+on this exact spectrum by `(2/3) * (1/25)^4` in squared momentum. The angular
+measure comparison for the **prepared spectrum** is proved below.
+`SineChartIntegral.lean` proves the exact sine-chart Jacobian and a generic
+integrated error bound; `BesselRadialBound.lean` proves the full-angle `J₀`
+radial-width bound. The prepared-packet proof factors the actual axial gate,
+reduces its torus Fourier integral to the radial taper, and applies those bounds.
+`PreparedRingChart.lean` now proves the exact prepared chart integral, its
+spectral factors and finite support box, and the transverse-gate plateau
+on occupied points. The axial integral and polar reduction are proved below.
+`IdealPolar.lean` and `ChartFactorization.lean` prove the general polar and
+product-integral conversions. `PreparedIntegralFactor.lean` applies the product
+conversion to the actual prepared ring, yielding an exact axial/transverse
+integral factorization. Its transverse chart integral now has a supported
+sine/polar conversion and quantitative `J₀` comparison.
+`TransversePlane.lean` now expresses that transverse integral on the
+ordinary centered Brillouin square with its original smooth factors.
+`TransverseFubini.lean` through `PreparedJ0Profile.lean` carry the literal
+prepared packet through its supported angle and sine charts, prove the
+all-direction angular `J₀` rule, and combine the chart and `1/512` radial
+halfwidth errors. The final theorem is for the initial, uncut prepared
+packet; it does not certify a later-time shape-invariant or Maxwell beam.
+In compact notation, it bounds
+`‖(2π)^2 Ψ_initial − A M_radial (2π J₀((17/512) R))‖` by
+`‖A‖ (E_chart M_chart + (2π R/512) M_radial)`, where `R` is the
+transverse site distance and both masses integrate the declared smooth
+taper. The estimate applies at every site, with error increasing in `R`.
+`prepared_radial_mass_pos` proves the finite-width profile coefficient is
+strictly positive, so the radial comparison is not vacuous.
+
 For a window ending at tick `N`, the field-amplitude error is at most
 
 `N [3 dt r velocityBudget(dt,r) + dt (6/19) (radialWidth + axialWidth^2)] spectralMass(F)`.
@@ -43,15 +103,10 @@ shape. `central_aperture_transverse_ring_window` is the combined theorem.
 
 ## Open gates in the older owner-main proof snapshot
 
-- Construct a specific nonzero continuous finite-energy spectrum satisfying
-  the ring support condition. The new nonzero four-direction field supplies a
-  finite-mode control, not this continuous-spectrum witness.
-- Prove its initial transverse profile is the standard order-zero Bessel
-  function or bound its difference from that profile. No such identity is
-  currently in the proof.
-- Derive a nonzero longitudinal transport and finite-distance readout. The
-  four-direction control has an axial phase carrier; that alone does not
-  establish a moving energy envelope.
+- Extend the initial uncut prepared-ring `J₀` bound to later native ticks
+  with an explicit time-dependent profile error.
+- Extend the forward ring's proved uncut intensity-center motion to the
+  spatially cut preparation, with a stated aperture-dependent error bound.
 - Connect this free transverse tangent beam to a fully live nonlinear Ψ–χ
   radiation state or an operational optical detector. The present theorem is
   a matter-wave tangent result in external lattice coordinates.
@@ -59,3 +114,7 @@ shape. `central_aperture_transverse_ring_window` is the combined theorem.
 See [STAGES.md](STAGES.md) and [RED_TEAM.md](RED_TEAM.md) for the proof boundary.
 Run `python -X utf8 verify.py` for the complete owner build and declaration
 axiom audit. Dependency revisions are pinned in `lakefile.toml`.
+
+## LeanPool acceptance
+
+[LeanPool PR #1808](https://github.com/LeanPool/lean-pool/pull/1808) merged January 1, 2027 UTC at [fbf01ce](https://github.com/LeanPool/lean-pool/commit/fbf01ce066ec3b7e3ff0f309e87827883aacaa0e). See [accepted source and owner parity](LEANPOOL_ACCEPTANCE.md) for exact scope and provenance.
